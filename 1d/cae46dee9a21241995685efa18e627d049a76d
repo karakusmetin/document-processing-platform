@@ -1,0 +1,225 @@
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/Program.cs
+  s_ccd059d66fffed::t_798060cb2843da 11,13,19-21
+  s_ccd059d66fffed::t_245cedc9ea6743 1-10,12,14-18,22-74
+document-processing-platform/tests/DocumentProcessing.IntegrationTests/DocumentProcessing.IntegrationTests.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 1-28
+document-processing-platform/tools/libreoffice/bootstrap-libreoffice.ps1
+  s_ccd059d66fffed::t_245cedc9ea6743 109-123
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Text/Rendering/PdfFontSetup.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 7
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Image/DocumentProcessing.Converters.Image.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 13
+  s_ccd059d66fffed::t_245cedc9ea6743 1,4
+document-processing-platform/docs/EDITT_PILOT.md
+  s_ccd059d66fffed::t_245cedc9ea6743 2,4,6,8,17-18,22-23,27
+  s_ccd059d66fffed::t_fe6536301fc95f 14,25-26
+  s_ccd059d66fffed::t_fb1b14bc70a531 1,3,5,7,9-13,15-16,19-21,24,28
+document-processing-platform/src/DocumentProcessing.Conversion/Errors/ConversionFailureMapper.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 24
+document-processing-platform/src/DocumentProcessing.Polling/ServiceCollectionExtensions.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-25
+document-processing-platform/tests/DocumentProcessing.UnitTests/PdfMetadataReaderTests.cs
+  s_ccd059d66fffed::t_d9a75e672da6b9 1-39,41-53,55-79
+  s_ccd059d66fffed::t_798f07d07b12f7 40,54
+document-processing-platform/docs/superpowers/plans/2026-11-25-nuget-netstandard.md
+  s_ccd059d66fffed::t_245cedc9ea6743 1-22
+document-processing-platform/src/DocumentProcessing.Infrastructure.ProcessExecution/ProcessExecutionCompatibility.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-163
+document-processing-platform/samples/DocumentProcessing.Sample.Publisher/DocumentProcessing.Sample.Publisher.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 16-18
+document-processing-platform/src/DocumentProcessing.Core/Models/PdfPageInfo.cs
+  s_ccd059d66fffed::t_798f07d07b12f7 1-8
+document-processing-platform/tests/DocumentProcessing.UnitTests/Worker/PollingConversionServiceTests.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-117
+document-processing-platform/tools/libreoffice/README.md
+  s_ccd059d66fffed::t_04fe293fd5709a 59-60,65,68-69,72
+  s_ccd059d66fffed::t_245cedc9ea6743 17-18,42-58,61-64,66-67,70-71
+document-processing-platform/DocumentProcessing.sln
+  s_ccd059d66fffed::t_245cedc9ea6743 22,46-51,122-129,135-145,153-154
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/NuGet.Config
+  s_ccd059d66fffed::t_245cedc9ea6743 1-8
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/LibreOfficeBridge.py
+  s_ccd059d66fffed::t_78d2578d438b20 7,80-81,89,91-99
+  s_ccd059d66fffed::t_245cedc9ea6743 1-6,8-26,60-79,82,85-88,90
+  s_ccd059d66fffed::t_72bed318d6c3c4 27-59,83-84
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/OfficeConverter.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 2-4,15,19-37,50,60-63,65,68-78,87-112,122,125,136,156,172-180,182,205-207,210,212-213,219-227,232,242,247-249,251,264-291
+document-processing-platform/src/DocumentProcessing.Conversion/Providers/ConverterProviderAdapter.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 43,83,85,87
+document-processing-platform/Directory.Build.props
+  s_ccd059d66fffed::t_245cedc9ea6743 11-14,17-21
+document-processing-platform/src/DocumentProcessing.Polling/IConversionJobStore.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-20
+document-processing-platform/samples/DocumentProcessing.Sample.Polling/Program.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-51
+document-processing-platform/src/DocumentProcessing.Conversion/Validation/PdfConversionOutputValidator.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 11,20
+document-processing-platform/src/RabbitMq/Queue.Messaging.RabbitMq/Compatibility/ProcessCompatibility.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1,12
+document-processing-platform/src/DocumentProcessing.Polling/PollingConversionService.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-43
+document-processing-platform/src/DocumentProcessing.Conversion/DependencyInjection/ServiceCollectionExtensions.cs
+  s_ccd059d66fffed::t_a88f2c8bf80344 3,18
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/DependencyInjection/ServiceCollectionExtensions.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 6-11,23,25,27-28,32-37,40-63
+document-processing-platform/src/DocumentProcessing.Worker/LocalConversion/LocalConversionWorker.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-10,12-61,64-84,86-87
+  s_ccd059d66fffed::t_a88f2c8bf80344 11,62-63,85
+document-processing-platform/tests/DocumentProcessing.UnitTests/DocumentProcessing.UnitTests.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 5
+document-processing-platform/docs/NUGET.md
+  s_ccd059d66fffed::t_e3827adf99f3c6 3,5,9,12,20-25,28,33,36,38,40,42,44,46,48
+  s_ccd059d66fffed::t_80c07ceed0aeda 8,13-18
+  s_ccd059d66fffed::t_245cedc9ea6743 1-2,4,6-7,10-11,19,26-27,29-32,34-35,37,39,41,43,45,47
+document-processing-platform/Directory.Packages.props
+  s_ccd059d66fffed::t_245cedc9ea6743 16,18-19,25
+document-processing-platform/src/DocumentProcessing.Conversion/Providers/PdfPassThroughProvider.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 19
+document-processing-platform/src/DocumentProcessing.Conversion/Services/ConversionOrchestrator.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 24,38-40,42,68-70,72
+document-processing-platform/tools/pack-libreoffice-runtime.ps1
+  s_ccd059d66fffed::t_f59fa682bed23d 1-12,14-61
+  s_ccd059d66fffed::t_d2f7cf0384abab 13
+document-processing-platform/src/DocumentProcessing.Core/Abstractions/IPdfMetadataReader.cs
+  s_ccd059d66fffed::t_798f07d07b12f7 1-10
+document-processing-platform/samples/DocumentProcessing.Sample.Polling/LocalSampleJobStore.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-64
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/Options/LibreOfficeOptions.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 10-11
+document-processing-platform/src/DocumentProcessing.Conversion/Detection/BasicFileFormatDetector.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 21,30,42-48,50
+  s_ccd059d66fffed::t_e13f494c40503b 3,34,51-53,55-58,64,69
+document-processing-platform/src/DocumentProcessing.Storage/Services/LocalArtifactStore.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 29-31,33,45,47,54-59,61,63-66,68-69,73
+document-processing-platform/src/Runtime/DocumentProcessing.Runtime.LibreOffice.WinX64/DocumentProcessing.Runtime.LibreOffice.WinX64.csproj
+  s_ccd059d66fffed::t_f59fa682bed23d 1-13,16-23,25-31,36-37,42-43
+  s_ccd059d66fffed::t_3b52fc48d4e143 14-15
+  s_ccd059d66fffed::t_d2f7cf0384abab 32-35,38-41
+  s_ccd059d66fffed::t_56346e9ba4954b 24
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/LibreOfficeSession.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-79,83-285
+  s_ccd059d66fffed::t_78d2578d438b20 80-82
+document-processing-platform/src/Compatibility/CompilerCompatibility.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-75
+document-processing-platform/src/DocumentProcessing.Core/Providers/ConverterProviderBase.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 15
+document-processing-platform/src/DocumentProcessing.Polling/ClaimedConversionJob.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-5
+document-processing-platform/README.md
+  s_ccd059d66fffed::t_245cedc9ea6743 3,12,48-54
+document-processing-platform/src/DocumentProcessing.Core/Models/FileFormat.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1,14,23,26,30,33,35
+document-processing-platform/tests/DocumentProcessing.UnitTests/Worker/LocalConversionWorkerTests.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-119
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/DocumentProcessing.Converters.Office.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 13
+  s_ccd059d66fffed::t_245cedc9ea6743 1,4,39-40,43-45
+document-processing-platform/src/DocumentProcessing.Conversion/Metadata/PdfMetadataReader.cs
+  s_ccd059d66fffed::t_a88f2c8bf80344 1-45
+document-processing-platform/tests/DocumentProcessing.UnitTests/OfficeOrchestratorTests.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 308-326
+document-processing-platform/src/DocumentProcessing.Worker/Program.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 6-8,10-14,18-27,30-36,38-50,57-69,71-91
+document-processing-platform/docs/superpowers/plans/2026-11-27-office-fidelity-package.md
+  s_ccd059d66fffed::t_90298a2cdb795c 62-67
+  s_ccd059d66fffed::t_ddc2ca6151ec62 17,34-37,43-46,52-55,68-72
+  s_ccd059d66fffed::t_0f1500711dbc59 1-16,18-33,38-42,47-51,56-61
+document-processing-platform/src/DocumentProcessing.Storage/DocumentProcessing.Storage.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 4
+  s_ccd059d66fffed::t_245cedc9ea6743 3,5
+document-processing-platform/src/DocumentProcessing.Worker/DocumentProcessing.Worker.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 18,35-36,39,42-57
+document-processing-platform/src/DocumentProcessing.Client/DocumentProcessing.Client.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 3,5
+  s_ccd059d66fffed::t_e989a1e15e709f 4
+document-processing-platform/src/DocumentProcessing.Worker/Properties/PublishProfiles/WindowsService.pubxml
+  s_ccd059d66fffed::t_245cedc9ea6743 1,27
+document-processing-platform/tests/DocumentProcessing.UnitTests/AliasFileReferenceResolverTests.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 1-65
+document-processing-platform/src/Runtime/DocumentProcessing.Runtime.LibreOffice.WinX64/README.md
+  s_ccd059d66fffed::t_f59fa682bed23d 1-27
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Text/DocumentProcessing.Converters.Text.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 13
+  s_ccd059d66fffed::t_245cedc9ea6743 1,4,39
+document-processing-platform/src/Runtime/DocumentProcessing.Runtime.LibreOffice.WinX64/buildTransitive/DocumentProcessing.Runtime.LibreOffice.WinX64.targets
+  s_ccd059d66fffed::t_3b52fc48d4e143 13
+  s_ccd059d66fffed::t_f59fa682bed23d 1-12,14-18
+document-processing-platform/samples/DocumentProcessing.Sample.Polling/DocumentProcessing.Sample.Polling.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 1-14
+document-processing-platform/tests/scripts/test_libreoffice_bridge.py
+  s_ccd059d66fffed::t_d2e12e0b868dab 57,94,125-134,160-163,165
+  s_ccd059d66fffed::t_f9106b75474485 21-54,56,61-65,68-69,122-124,135-146,148-159,164,166
+  s_ccd059d66fffed::t_72bed318d6c3c4 147
+  s_ccd059d66fffed::t_bb6079b5371a6e 1-20,55,58-60,66-67,70-93,95-114,119-121,167-170
+  s_ccd059d66fffed::t_26ec35d7f8fe6a 115-118
+document-processing-platform/docs/superpowers/plans/2026-11-26-editt-runtime-nuget.md
+  s_ccd059d66fffed::t_741c34446da563 8-15,18-19
+  s_ccd059d66fffed::t_535cd8d48fdbd2 1-7
+  s_ccd059d66fffed::t_2b34f3b057eba4 16-17
+document-processing-platform/src/DocumentProcessing.Conversion/DocumentProcessing.Conversion.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 4
+  s_ccd059d66fffed::t_c2775c026cc0b3 11
+  s_ccd059d66fffed::t_a88f2c8bf80344 10
+  s_ccd059d66fffed::t_245cedc9ea6743 3,5
+document-processing-platform/Directory.Build.targets
+  s_ccd059d66fffed::t_245cedc9ea6743 1-10
+document-processing-platform/src/DocumentProcessing.Infrastructure.ProcessExecution/ExternalProcessRunner.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 19,34,39,71
+document-processing-platform/samples/DocumentProcessing.Sample.Publisher/Program.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 11,27-31,95
+document-processing-platform/src/DocumentProcessing.Conversion/Validation/ConversionRequestValidator.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 10
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/DocumentProcessing.Sample.NuGet.csproj
+  s_ccd059d66fffed::t_798060cb2843da 14
+  s_ccd059d66fffed::t_ef974c97a31bfa 15
+  s_ccd059d66fffed::t_e989a1e15e709f 10-13
+  s_ccd059d66fffed::t_245cedc9ea6743 1-9,16-20
+document-processing-platform/src/DocumentProcessing.Worker/appsettings.LocalConversion.json
+  s_ccd059d66fffed::t_245cedc9ea6743 1-7
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Text/Rendering/CsvPdfRenderer.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 97
+document-processing-platform/docs/FIDELITY.md
+  s_ccd059d66fffed::t_87725b1bb71ad4 26-29,94,100-101
+  s_ccd059d66fffed::t_c70fb6cb9eb301 1-25,95-99,102-115
+  s_ccd059d66fffed::t_253247a599730f 45,55-93
+  s_ccd059d66fffed::t_3da5a8aabbd98b 30-44,46-54
+document-processing-platform/tools/pack-converters.ps1
+  s_ccd059d66fffed::t_245cedc9ea6743 1-2,4-33
+  s_ccd059d66fffed::t_8268c8e9910f79 3
+document-processing-platform/src/DocumentProcessing.Core/DocumentProcessing.Core.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 4
+  s_ccd059d66fffed::t_245cedc9ea6743 3,5
+document-processing-platform/src/DocumentProcessing.Storage/Services/AliasFileReferenceResolver.cs
+  s_ccd059d66fffed::t_245cedc9ea6743 13-15,27-32
+document-processing-platform/src/DocumentProcessing.Polling/DocumentProcessing.Polling.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 1-4,6-11
+  s_ccd059d66fffed::t_e989a1e15e709f 5
+document-processing-platform/src/DocumentProcessing.Infrastructure.ProcessExecution/DocumentProcessing.Infrastructure.ProcessExecution.csproj
+  s_ccd059d66fffed::t_e989a1e15e709f 5
+  s_ccd059d66fffed::t_245cedc9ea6743 4,6
+document-processing-platform/src/DocumentProcessing.Contracts/DocumentProcessing.Contracts.csproj
+  s_ccd059d66fffed::t_245cedc9ea6743 1,3,5
+  s_ccd059d66fffed::t_e989a1e15e709f 4
+document-processing-platform/docs/superpowers/plans/2026-11-25-editt-tek-servis.md
+  s_ccd059d66fffed::t_245cedc9ea6743 1-25
+document-processing-platform/tests/DocumentProcessing.UnitTests/BasicFileFormatDetectorTests.cs
+  s_ccd059d66fffed::t_e13f494c40503b 24-26,36
+  s_ccd059d66fffed::t_836b6d9e9c10e5 47,51
+  s_ccd059d66fffed::t_fd0b49ce4832df 2,22-23,27-35,37-46,48-50,52-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1dcae46dee9a21241995685efa18e627d049a76d",
+  "prompts": {},
+  "sessions": {
+    "s_ccd059d66fffed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e976-11b6-7023-abe1-fc0e8fb33712",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "mekarakus <mekarakus@N406264>"
+    }
+  }
+}
