@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
 		<AssemblyName>DocumentProcessing.Converters.Office</AssemblyName>
 		<RootNamespace>DocumentProcessing.Converters.Office</RootNamespace>
 
@@ -10,7 +10,7 @@
 
 		<IsPackable>true</IsPackable>
 		<PackageId>DocumentProcessing.Converters.Office</PackageId>
-		<Version>0.1.0-preview.1</Version>
+		<Version>0.1.0-preview.5</Version>
 		<Authors>Document Processing</Authors>
 
 		<Description>
@@ -36,6 +36,11 @@
 
 	<ItemGroup>
 	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+	  <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+      <PackageReference Include="System.Text.Json" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <EmbeddedResource Include="LibreOfficeBridge.py" LogicalName="LibreOfficeBridge.py" />
+	</ItemGroup>
 </Project>

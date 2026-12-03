@@ -13,4 +13,7 @@
 		<ProjectReference Include="..\..\src\RabbitMq\Queue.Messaging.Abstractions\Queue.Messaging.Abstractions.csproj" />
 		<PackageReference Include="Microsoft.Extensions.Hosting" />
 	</ItemGroup>
+	<ItemGroup>
+		<None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

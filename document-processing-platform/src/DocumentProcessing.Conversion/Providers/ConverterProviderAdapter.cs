@@ -40,7 +40,7 @@ public sealed class ConverterProviderAdapter(
         }
 
         using MemoryStream input = new();
-        await source.CopyToAsync(input, cancellationToken);
+        await source.CopyToAsync(input, 81920, cancellationToken);
         if (input.Length == 0)
         {
             throw new ConverterOperationException(
@@ -80,11 +80,11 @@ public sealed class ConverterProviderAdapter(
 
     private static bool TryGetDocumentType(FileFormat format, out DocumentType documentType)
     {
-        foreach ((DocumentType type, FileFormat registeredFormat) in FileFormat.ConvertibleFormats)
+        foreach (KeyValuePair<DocumentType, FileFormat> entry in FileFormat.ConvertibleFormats)
         {
-            if (registeredFormat == format)
+            if (entry.Value == format)
             {
-                documentType = type;
+                documentType = entry.Key;
                 return true;
             }
         }

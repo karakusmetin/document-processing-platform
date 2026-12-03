@@ -8,7 +8,7 @@ using Microsoft.Extensions.Hosting;
 if (args.Length != 1)
 {
     Console.Error.WriteLine(
-        "Usage: publisher <absolute-pdf-path>");
+        "Usage: publisher <absolute-document-path>");
 
     return 1;
 }
@@ -24,7 +24,11 @@ if (!File.Exists(inputPath))
 }
 
 HostApplicationBuilder builder =
-    Host.CreateApplicationBuilder(args);
+    Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
+    {
+        Args = args,
+        ContentRootPath = AppContext.BaseDirectory
+    });
 
 
 IConfigurationSection topologySection =
@@ -88,7 +92,7 @@ try
                 correlationId,
 
             SourceReference =
-                $"local://{Uri.EscapeDataString(
+                $"local:///{Uri.EscapeDataString(
                     Path.GetFileName(inputPath))}",
 
             SourceFileName =

@@ -106,6 +106,21 @@ if ($ExpectedVersion) {
     Write-Host "LibreOffice version verified: $reportedVersion"
 }
 
+# Windows Installer expands the upstream font components under TARGETDIR\Fonts.
+# LibreOffice can load them from its own runtime without registering Windows fonts.
+$extractedFonts = Join-Path $TargetDirectory "Fonts"
+$runtimeFonts = Join-Path $runtimeRoot.FullName "share\fonts\truetype"
+$requiredFonts = @("Caladea-Regular.ttf", "Carlito-Regular.ttf", "LiberationSans-Regular.ttf")
+foreach ($font in $requiredFonts) {
+    if (-not (Test-Path -LiteralPath (Join-Path $extractedFonts $font) -PathType Leaf)) {
+        throw "LibreOffice font missing from the extracted MSI: $font"
+    }
+}
+New-Item -ItemType Directory -Force -Path $runtimeFonts | Out-Null
+Get-ChildItem -LiteralPath $extractedFonts -File |
+    Where-Object { $_.Extension -in ".ttf", ".otf" } |
+    Copy-Item -Destination $runtimeFonts
+
 $profileTemplate = Join-Path $TargetDirectory "profile-template-working"
 $profileTemplateArchive = Join-Path $runtimeRoot.FullName "profile-template.zip"
 $warmupOutput = Join-Path $TargetDirectory "profile-warmup-output"

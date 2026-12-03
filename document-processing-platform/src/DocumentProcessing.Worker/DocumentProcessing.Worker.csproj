@@ -15,6 +15,7 @@
     <ProjectReference Include="..\DocumentProcessing.Storage\DocumentProcessing.Storage.csproj" />
     <ProjectReference Include="..\RabbitMq\Queue.Messaging.Abstractions\Queue.Messaging.Abstractions.csproj" />
     <ProjectReference Include="..\RabbitMq\Queue.Messaging.RabbitMq\Queue.Messaging.RabbitMq.csproj" />
+    <PackageReference Include="PDFsharp" />
     <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
   </ItemGroup>
@@ -31,9 +32,27 @@
 		</None>
 	</ItemGroup>
 	<ItemGroup>
-		<None Include="runtimes\**">
+		<None Include="runtimes\**"
+              Condition="'$(LibreOfficeWindowsRuntimeRoot)' == ''">
 			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 			<Link>runtimes\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
 		</None>
 	</ItemGroup>
+  <ItemGroup Condition="'$(LibreOfficeWindowsRuntimeRoot)' != ''">
+    <None Include="$(LibreOfficeWindowsRuntimeRoot)\**\*"
+          Link="runtimes\libreoffice\win-x64\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <Target Name="ValidateLibreOfficeWindowsRuntime" BeforeTargets="PrepareForPublish"
+          Condition="'$(LibreOfficeWindowsRuntimeRoot)' != ''">
+    <ItemGroup>
+      <RequiredLibreOfficeFile Include="program\soffice.com;program\python.exe;profile-template.zip;share\fonts\truetype\Caladea-Regular.ttf;share\fonts\truetype\Carlito-Regular.ttf;share\fonts\truetype\LiberationSans-Regular.ttf" />
+    </ItemGroup>
+    <Error Condition="!Exists('$(LibreOfficeWindowsRuntimeRoot)\%(RequiredLibreOfficeFile.Identity)')"
+           Text="LibreOffice runtime file missing: %(RequiredLibreOfficeFile.Identity)" />
+  </Target>
+
 </Project>

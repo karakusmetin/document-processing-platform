@@ -1,5 +1,6 @@
 using DocumentProcessing.Conversion.Detection;
 using DocumentProcessing.Conversion.Errors;
+using DocumentProcessing.Conversion.Metadata;
 using DocumentProcessing.Conversion.Providers;
 using DocumentProcessing.Conversion.Services;
 using DocumentProcessing.Conversion.Validation;
@@ -14,6 +15,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddLogging();
         services.AddSingleton<IFileFormatDetector, BasicFileFormatDetector>();
+        services.AddSingleton<IPdfMetadataReader, PdfMetadataReader>();
         services.AddSingleton<IConversionProvider, PdfPassThroughProvider>();
         services.AddSingleton<IConversionProvider, ConverterProviderAdapter>();
         services.AddSingleton<IConversionRequestValidator, ConversionRequestValidator>();

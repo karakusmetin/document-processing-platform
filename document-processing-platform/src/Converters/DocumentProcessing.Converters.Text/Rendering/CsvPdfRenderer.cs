@@ -94,7 +94,7 @@ internal sealed class CsvPdfRenderer(TextConversionOptions options)
 
         while (text.Length > 0 && gfx.MeasureString(text + ellipsis, font).Width > maxWidth)
         {
-            text = text[..^1];
+            text = text.Substring(0, text.Length - 1);
         }
 
         return text + ellipsis;

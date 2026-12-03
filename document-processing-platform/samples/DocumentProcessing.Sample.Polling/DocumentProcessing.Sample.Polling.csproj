@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DocumentProcessing.Polling\DocumentProcessing.Polling.csproj" />
+    <ProjectReference Include="..\..\src\DocumentProcessing.Conversion\DocumentProcessing.Conversion.csproj" />
+    <ProjectReference Include="..\..\src\DocumentProcessing.Storage\DocumentProcessing.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Office\DocumentProcessing.Converters.Office.csproj" />
+    <ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Text\DocumentProcessing.Converters.Text.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+</Project>

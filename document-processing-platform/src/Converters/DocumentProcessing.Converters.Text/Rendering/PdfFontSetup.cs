@@ -4,7 +4,7 @@ namespace DocumentProcessing.Converters.Text.Rendering;
 
 internal static class PdfFontSetup
 {
-    private static readonly Lock SyncRoot = new();
+    private static readonly object SyncRoot = new();
 
     public static void EnsureInitialized()
     {

@@ -16,10 +16,7 @@ public sealed class ExternalProcessRunner : IExternalProcessRunner
             CreateNoWindow = true
         };
 
-        foreach (string argument in request.Arguments)
-        {
-            startInfo.ArgumentList.Add(argument);
-        }
+        ProcessExecutionCompatibility.SetArguments(startInfo, request.Arguments);
 
         using Process process = new() { StartInfo = startInfo };
         StringBuilder stdErr = new();
@@ -34,12 +31,12 @@ public sealed class ExternalProcessRunner : IExternalProcessRunner
 
         try
         {
-            await process.WaitForExitAsync(timeoutCts.Token);
+            await ProcessExecutionCompatibility.WaitForExitAsync(process, timeoutCts.Token);
         }
         catch (OperationCanceledException)
         {
             TryKillProcessTree(process);
-            await process.WaitForExitAsync(CancellationToken.None);
+            await ProcessExecutionCompatibility.WaitForExitAsync(process, CancellationToken.None);
             await stdoutTask;
 
             if (cancellationToken.IsCancellationRequested)
@@ -71,7 +68,7 @@ public sealed class ExternalProcessRunner : IExternalProcessRunner
         {
             if (!process.HasExited)
             {
-                process.Kill(entireProcessTree: true);
+                ProcessExecutionCompatibility.KillProcessTree(process);
             }
         }
         catch (InvalidOperationException)

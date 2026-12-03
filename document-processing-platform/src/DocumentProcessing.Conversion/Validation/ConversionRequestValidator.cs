@@ -7,7 +7,7 @@ public sealed class ConversionRequestValidator : IConversionRequestValidator
 {
     public ConversionRequestValidationResult Validate(ConversionRequest request)
     {
-        ArgumentNullException.ThrowIfNull(request);
+        if (request is null) throw new ArgumentNullException(nameof(request));
 
         return request.JobId == Guid.Empty ||
                string.IsNullOrWhiteSpace(request.SourceReference) ||

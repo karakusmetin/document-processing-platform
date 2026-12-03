@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup Condition="'$(TargetFrameworks)' == 'netstandard2.0;net10.0'">
+    <Authors Condition="'$(Authors)' == ''">Document Processing</Authors>
+    <Description Condition="'$(Description)' == ''">Document Processing platform conversion library.</Description>
+    <PackageReadmeFile>NUGET.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFrameworks)' == 'netstandard2.0;net10.0'">
+    <None Include="$(MSBuildThisFileDirectory)docs/NUGET.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -8,7 +8,7 @@ public sealed class PdfConversionOutputValidator : IConversionOutputValidator
 
     public async Task ValidateAsync(Stream output, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(output);
+        if (output is null) throw new ArgumentNullException(nameof(output));
 
         if (!output.CanRead || !output.CanSeek || output.Length < PdfSignature.Length)
         {
@@ -17,7 +17,7 @@ public sealed class PdfConversionOutputValidator : IConversionOutputValidator
 
         output.Position = 0;
         byte[] signature = new byte[PdfSignature.Length];
-        int bytesRead = await output.ReadAsync(signature, cancellationToken);
+        int bytesRead = await output.ReadAsync(signature, 0, signature.Length, cancellationToken);
         output.Position = 0;
 
         if (bytesRead != PdfSignature.Length || !signature.AsSpan().SequenceEqual(PdfSignature))

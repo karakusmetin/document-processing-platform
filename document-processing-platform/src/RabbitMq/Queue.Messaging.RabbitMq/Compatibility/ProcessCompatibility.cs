@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 
 namespace Queue.Messaging.RabbitMq.Compatibility;
 
@@ -9,7 +9,7 @@ internal static class ProcessCompatibility
         get
         {
 #if NET10_0_OR_GREATER
-            return ProcessCompatibility.CurrentProcessId;
+            return Environment.ProcessId;
 #else
             using Process process =
                 Process.GetCurrentProcess();

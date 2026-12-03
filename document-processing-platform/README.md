@@ -1,6 +1,6 @@
 # Document Processing Platform
 
-DB bağımsız, RabbitMQ tabanlı, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
+RabbitMQ veya kayıt yoklamasıyla çalışan, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
 
 ## İlk hedef
 
@@ -9,7 +9,7 @@ DB bağımsız, RabbitMQ tabanlı, genişletilebilir belge dönüştürme ve gö
 ## Gereksinimler
 
 - .NET SDK 10
-- Docker Desktop veya RabbitMQ 4.x
+- RabbitMQ modu için RabbitMQ 4.x. RabbitMQ entegrasyon testleri için Docker Desktop.
 - Windows üzerinde servis kurulumu için yönetici yetkisi
 
 ## Başlangıç
@@ -45,14 +45,13 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 ## Solution yapısı
 
-- `Contracts`: Taşıma ve domain-bağımsız mesaj sözleşmeleri
-- `Core`: Use-case arayüzleri, sonuç modelleri ve hata kodları
-- `Conversion`: Orchestrator, format detector ve provider seçimi
-- `Messaging.RabbitMq`: RabbitMQ topolojisi, publisher ve consumer
-- `Storage`: Alias tabanlı güvenli file reference çözümleme ve artifact store
-- `Worker`: Windows Service host
-- `Client`: Uygulamalara verilecek sade istemci sözleşmesi
-- `Integration.Editt`: EDITT'e özel adapter; çekirdek bu projeye bağımlı değildir
+- `src` üretim projeleri. `Converters` Office, Text ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
+- `tests` birim ve entegrasyon testleri. RabbitMQ entegrasyon testleri Docker kullanır.
+- `samples` elle deneme uygulamaları. Console tek dosyada motoru çağırır. Polling yerel klasörü işler. Publisher RabbitMQ’ya test isteği gönderir. NuGet örneği paketleri .NET Framework 4.8 ve .NET 10 üzerinden kullanır.
+
+[NuGet paketlerini üretme ve uygulama içinden kullanma](docs/NUGET.md)
+
+[EdiTT pilotunda yayın ve yapılandırma](docs/EDITT_PILOT.md)
 
 ## Branch yaklaşımı
 

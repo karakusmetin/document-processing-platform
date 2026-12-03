@@ -306,6 +306,25 @@ public sealed class OfficeOrchestratorTests
     }
 
     [Fact]
+    public void PersistentOfficeMode_RejectsInvalidStartupTimeout()
+    {
+        IConfiguration configuration = new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?>
+            {
+                ["LibreOffice:RuntimeRelativePath"] = "runtimes/libreoffice/win-x64",
+                ["LibreOffice:ExecutableRelativePath"] = "program/soffice.com",
+                ["LibreOffice:UsePersistentProcess"] = "true",
+                ["LibreOffice:StartupTimeoutSeconds"] = "0"
+            }).Build();
+        using ServiceProvider provider = new ServiceCollection()
+            .AddOfficeConversion(configuration)
+            .BuildServiceProvider();
+
+        Assert.Throws<OptionsValidationException>(() =>
+            provider.GetRequiredService<IOptions<LibreOfficeOptions>>().Value);
+    }
+
+    [Fact]
     public async Task ExecutableOutsideRuntime_IsRejected()
     {
         OfficeConverter converter = new(Options.Create(new LibreOfficeOptions

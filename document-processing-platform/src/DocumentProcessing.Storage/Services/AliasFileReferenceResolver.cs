@@ -10,7 +10,9 @@ public sealed class AliasFileReferenceResolver(IOptions<FileStorageOptions> opti
 
     public Task<Stream> OpenReadAsync(string sourceReference, CancellationToken cancellationToken)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(sourceReference);
+        if (sourceReference is null) throw new ArgumentNullException(nameof(sourceReference));
+        if (string.IsNullOrWhiteSpace(sourceReference))
+            throw new ArgumentException("The value cannot be an empty string or composed entirely of whitespace.", nameof(sourceReference));
 
         Uri uri = new(sourceReference, UriKind.Absolute);
         if (!_options.Aliases.TryGetValue(uri.Scheme, out string? root))
@@ -22,7 +24,12 @@ public sealed class AliasFileReferenceResolver(IOptions<FileStorageOptions> opti
         string fullRoot = Path.GetFullPath(root);
         string fullPath = Path.GetFullPath(Path.Combine(fullRoot, relative));
 
-        if (!fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
+        string rootPrefix = fullRoot.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        StringComparison pathComparison = Path.DirectorySeparatorChar == '\\'
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+
+        if (!fullPath.StartsWith(rootPrefix, pathComparison))
         {
             throw new UnauthorizedAccessException("Source reference escaped its configured storage root.");
         }

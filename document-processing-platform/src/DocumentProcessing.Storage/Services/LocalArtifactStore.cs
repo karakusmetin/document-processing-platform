@@ -26,7 +26,11 @@ public sealed class LocalArtifactStore(IOptions<FileStorageOptions> options) : I
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         string tempPath = path + ".tmp";
+#if NETSTANDARD2_0
+        using FileStream output = new(
+#else
         await using FileStream output = new(
+#endif
             tempPath,
             FileMode.Create,
             FileAccess.Write,
@@ -38,22 +42,35 @@ public sealed class LocalArtifactStore(IOptions<FileStorageOptions> options) : I
         byte[] buffer = new byte[64 * 1024];
         long size = 0;
         int read;
-        while ((read = await content.ReadAsync(buffer, cancellationToken)) > 0)
+        while ((read = await content.ReadAsync(buffer, 0, buffer.Length, cancellationToken)) > 0)
         {
-            await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+            await output.WriteAsync(buffer, 0, read, cancellationToken);
             hash.AppendData(buffer, 0, read);
             size += read;
         }
 
         await output.FlushAsync(cancellationToken);
         output.Close();
+#if NETSTANDARD2_0
+        if (File.Exists(path))
+            File.Replace(tempPath, path, destinationBackupFileName: null);
+        else
+            File.Move(tempPath, path);
+#else
         File.Move(tempPath, path, overwrite: true);
+#endif
 
+#if NETSTANDARD2_0
+        string relative = $"{jobId:N}/{Path.GetFileName(path)}";
+        string sha256 = BitConverter.ToString(hash.GetHashAndReset()).Replace("-", string.Empty).ToLowerInvariant();
+#else
         string relative = Path.GetRelativePath(_options.ArtifactRoot, path).Replace('\\', '/');
+        string sha256 = Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
+#endif
         return new ArtifactWriteResult(
             $"artifact://{relative}",
             size,
-            Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant());
+            sha256);
     }
 
     private string BuildPath(Guid jobId, string fileName)

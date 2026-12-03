@@ -16,7 +16,7 @@ public sealed class PdfPassThroughProvider : IConversionProvider
         CancellationToken cancellationToken)
     {
         MemoryStream output = new();
-        await source.CopyToAsync(output, cancellationToken);
+        await source.CopyToAsync(output, 81920, cancellationToken);
         output.Position = 0;
         return new ConversionProviderResult(output, Name);
     }

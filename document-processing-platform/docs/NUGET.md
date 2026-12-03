@@ -1,0 +1,48 @@
+# NuGet ile dönüşüm kütüphanelerini kullanma
+
+Dönüşüm kütüphaneleri aynı kaynaktan netstandard2.0 ve net10.0 hedefleriyle derlenir. .NET Framework 4.8 tüketicisi netstandard2.0 DLL’lerini kullanır. Windows Office motoru ayrı LibreOffice runtime NuGet’iyle dağıtılır.
+
+## Paket üretimi
+
+```powershell
+.\tools\pack-converters.ps1 -Version 0.1.0-preview.5
+.\tools\pack-libreoffice-runtime.ps1 -RuntimeSource C:\Paketler\LibreOffice\win-x64 -Version 0.1.0-preview.2
+```
+
+RuntimeSource, tools/libreoffice akışıyla önceden hazırlanmış tam Windows x64 dağıtımıdır. Runtime paketini üreten makinede kullanılır. Paketler artifacts/packages klasörüne yazılır. Aynı sürüm yeniden yayımlanmak yerine yeni sürüm numarasıyla üretilmelidir.
+
+27 Kasım 2026 görünüm düzeltmesi için yönetilen paket sürümü **0.1.0-preview.5**, LibreOffice native runtime sürümü **0.1.0-preview.2**'dir. Önceki preview.2 runtime kuruluysa motor dosyalarını tekrar üretmek veya sunucuya aktarmak gerekmez. Preview.3/preview.4 bu çalışma sırasında yerel doğrulama için üretilmiştir; son test sürümü preview.5'tir.
+
+DOCX yüzen tablo düzeltmesi `LibreOffice:UsePersistentProcess=true` olan UNO yolunda uygulanır. EdiTT Worker ve NuGet örneği bunu zaten açar. Ayrı CLI dönüşüm yolu bu düzeltmeyi uygulamaz. Netstandard2.0 ve net10.0 Office DLL'leri aynı bridge düzeltmesini içerir. Genel ölçeklendirme veya font değiştirme yapılmaz.
+
+İçeriği doğrulanmış DOCX/XLSX/PPTX dosyaları eski .doc/.xls/.ppt uzantısıyla kaydedilmişse aynı belge ailesi içinde doğru motor türüne yönlendirilir. İçerik uyuşmazlıkları, genel ZIP ve makrolu formatlar bu değişiklikle serbest bırakılmaz. HTML, TIFF, imzalı paket ve OCR desteği bu sürüme eklenmemiştir.
+
+## Başka projede tüketim
+
+artifacts/packages içindeki nupkg dosyalarını ortak klasöre veya özel NuGet feed’ine taşıyın. Visual Studio NuGet kaynaklarına bu kaynağı ekleyin ve preview sürümleri için Include prerelease seçeneğini açın. Conversion, Storage, Converters.Office, Converters.Text ve Runtime.LibreOffice.WinX64 paketlerini uygulamaya ekleyin. Core, Contracts ve ProcessExecution NuGet bağımlılıklarıyla çözülür.
+
+Runtime paketi buildTransitive targets üzerinden executable build ve publish dizinine tam runtimes/libreoffice/win-x64 ağacını kopyalar. Profil, Python/UNO, fontlar ve lisans dosyaları aynı dağıtımda taşınır. Runtime dosyaları uygulamanın kurulum paketine dahildir. Hizmet çalışırken NuGet kaynağına erişmez. İlk restore, 478 MiB boyutundaki runtime paketini bir kez önbelleğe açar.
+
+## Paket tüketim örneği
+
+samples/DocumentProcessing.Sample.NuGet yalnızca PackageReference kullanır. Bu örnek paketlerin üretilmesinden sonra derlenir.
+
+```powershell
+dotnet restore samples/DocumentProcessing.Sample.NuGet/DocumentProcessing.Sample.NuGet.csproj --configfile samples/DocumentProcessing.Sample.NuGet/NuGet.Config
+dotnet build samples/DocumentProcessing.Sample.NuGet -c Release -f net48 --no-restore
+.\samples\DocumentProcessing.Sample.NuGet\bin\Release\net48\DocumentProcessing.Sample.NuGet.exe C:\TestBelgeleri C:\DocProc\Out
+```
+
+Örnek Windows üzerinde paketle gelen runtime yolunu varsayılan olarak kullanır. Üçüncü argüman alternatif runtime dizini için kullanılabilir. Modern .NET tüketimi aynı projedeki net10.0 hedefiyle yapılır.
+
+AddOfficeConversion ve AddTextConversion motorları, AddDocumentConversion orchestrator ve IPdfMetadataReader servisini kaydeder. AddFileStorage veya uygulamanın IDocumentSource ve IArtifactStore uygulamaları kaynak ve çıktıyı yönetir. Uygulama başlangıcında host bir kez başlatılır. İşler IConversionOrchestrator.ExecuteAsync üzerinden çalışır. PDF sayfa bilgileri IPdfMetadataReader.ReadPages ile okunur. Uygulama kapanırken host durdurulur.
+
+## EdiTT kullanımı
+
+STBEbys.DocumentProcessingWorker net48 Windows hizmeti paketleri doğrudan çağırır. EdittHelper DB ve File Access işlemlerini yürütür. DocumentConverter aynı süreçte orchestrator ve PDF metadata servisini kullanır. Başarılı kayıt ayrı Tika işçisine verilir. Projedeki README, App.config ve /test komutu kurulum ayrıntılarını içerir.
+
+## Çalışma yolları ve destek
+
+Windows üzerinde kısa bir çalışma dizini seçin, örneğin C:\DocProc\Work. Profil klasörleri de toplam yol uzunluğuna dahildir. NuGet önbelleği ve build/publish çıktısının da yeterince kısa yolda olması gerekir.
+
+Kalıcı LibreOffice modu Windows bundle’ını kullanır. Windows runtime paketi Windows x64 içindir. Linux tüketimi platforma uygun runtime ve mevcut ayrı süreç moduyla ayrıca doğrulanır. Office, Text ve PDF geçişi çalışan motorlardır. Image projesi mevcut taslak durumundadır. İmzalı paketler, OCR, TIFF, küçük resim ve EdiTT özel belge üretimi ayrı iş akışlarıdır.

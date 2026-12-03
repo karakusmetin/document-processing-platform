@@ -8,6 +8,14 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest</AnalysisLevel>
     <Deterministic>true</Deterministic>
+
+    <!-- Short paths also support Visual Studio's .NET Framework MSBuild host. -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj\$(MSBuildProjectName.Replace('DocumentProcessing.', '').Replace('Infrastructure.', '').Replace('Queue.Messaging.', ''))\</BaseIntermediateOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(MSBuildProjectDirectory)/obj/**;$(MSBuildProjectDirectory)/bin/**</DefaultItemExcludes>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <Compile Include="$(MSBuildThisFileDirectory)src/Compatibility/CompilerCompatibility.cs" Link="Compatibility/CompilerCompatibility.cs" />
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
 </Project>

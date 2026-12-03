@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>DocumentProcessing.Runtime.LibreOffice.WinX64</PackageId>
+    <Version>0.1.0-preview.2</Version>
+    <Authors>Document Processing</Authors>
+    <Description>Windows x64 LibreOffice runtime, profile template, fonts and retained distribution notices for Document Processing applications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoBuild>true</NoBuild>
+    <!-- LibreOffice extensions contain required .dir files. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <DevelopmentDependency>false</DevelopmentDependency>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="buildTransitive/$(PackageId).targets" Pack="true" PackagePath="buildTransitive/" />
+    <!-- The prepared distribution remains outside the checkout and is never compiled. -->
+    <None Include="$(LibreOfficeRuntimeSource)/**/*" Condition="'$(LibreOfficeRuntimeSource)' != ''"
+          Pack="true" PackagePath="runtimes/libreoffice/win-x64/" />
+  </ItemGroup>
+
+  <Target Name="ValidateLibreOfficeRuntimeSource" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(LibreOfficeRuntimeSource)' == ''"
+           Text="Set LibreOfficeRuntimeSource to the complete prepared Windows x64 runtime, or use tools/pack-libreoffice-runtime.ps1." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/program/soffice.exe')"
+           Text="LibreOfficeRuntimeSource must contain program/soffice.exe." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/program/soffice.com')"
+           Text="LibreOfficeRuntimeSource must contain program/soffice.com." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/program/python.exe')"
+           Text="LibreOfficeRuntimeSource must contain program/python.exe for persistent Office sessions." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/profile-template.zip')"
+           Text="LibreOfficeRuntimeSource must contain profile-template.zip." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/LICENSE.html') or !Exists('$(LibreOfficeRuntimeSource)/license.txt') or !Exists('$(LibreOfficeRuntimeSource)/NOTICE')"
+           Text="LibreOfficeRuntimeSource must retain LICENSE.html, license.txt and NOTICE." />
+    <Error Condition="!Exists('$(LibreOfficeRuntimeSource)/share/fonts')"
+           Text="LibreOfficeRuntimeSource must contain share/fonts." />
+  </Target>
+</Project>
