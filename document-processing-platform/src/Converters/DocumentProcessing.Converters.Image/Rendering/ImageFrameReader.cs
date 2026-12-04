@@ -39,10 +39,20 @@ internal sealed class ImageFrameReader(ImageConversionOptions options)
         double dpiY;
         try
         {
-            using MemoryStream original = new(content, writable: false);
-            using XImage image = XImage.FromStream(original);
-            dpiX = image.HorizontalResolution;
-            dpiY = image.VerticalResolution;
+            if (codec.EncodedFormat == SKEncodedImageFormat.Gif)
+            {
+                // Match EdiTT's Bitmap display copy: first frame only, without OCR.
+                // GIF has no physical DPI and PDFsharp Core cannot import its original bytes.
+                dpiX = options.DefaultDpi;
+                dpiY = options.DefaultDpi;
+            }
+            else
+            {
+                using MemoryStream original = new(content, writable: false);
+                using XImage image = XImage.FromStream(original);
+                dpiX = image.HorizontalResolution;
+                dpiY = image.VerticalResolution;
+            }
         }
         catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or NotSupportedException)
         {
@@ -140,6 +150,7 @@ internal sealed class ImageFrameReader(ImageConversionOptions options)
         (SKEncodedImageFormat.Jpeg, DocumentType.Jpeg or DocumentType.Jpg) => true,
         (SKEncodedImageFormat.Png, DocumentType.Png) => true,
         (SKEncodedImageFormat.Bmp, DocumentType.Bmp) => true,
+        (SKEncodedImageFormat.Gif, DocumentType.Gif) => true,
         _ => false
     };
 

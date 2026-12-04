@@ -4,10 +4,10 @@ Dönüşüm kütüphaneleri aynı kaynaktan netstandard2.0 ve net10.0 hedefleriy
 
 ## Paket üretimi
 
-Görsel motorunu içeren güncel yönetilen paket sürümü **0.1.0-preview.6**'dır. `Converters.Image` JPEG/JPG, PNG, BMP ve çok sayfalı TIFF/TIF dönüşümünü sağlar. GIF ve P7S açılmamıştır. Görsel motoru için ayrı sunucu uygulaması kurulmaz; codec bağımlılıkları NuGet/publish ile taşınır. `AddImageConversion(configuration)` ile kaydedilir. [Kapsam ve dağıtım](IMAGE_CONVERSION.md).
+Güncel yönetilen paket sürümü **0.1.0-preview.7**'dir. `Converters.Image` JPEG/JPG, PNG, BMP, GIF ve çok sayfalı TIFF/TIF dönüşümünü sağlar. P7S içeriği `Conversion` paketindeki CMS sağlayıcısında açılır; ayrık imzada asıl belge gerekir. Görsel motoru için ayrı sunucu uygulaması kurulmaz; codec bağımlılıkları NuGet/publish ile taşınır. `AddImageConversion(configuration)` motoru, `AddDocumentConversion(configuration)` orchestrator ve CMS ayarlarını kaydeder. [Görsel kapsamı](IMAGE_CONVERSION.md), [CMS davranışı](CMS_CONVERSION.md), [paket ve hedef sözleşmesi](FORMAT_SUPPORT.md).
 
 ```powershell
-.\tools\pack-converters.ps1 -Version 0.1.0-preview.6
+.\tools\pack-converters.ps1 -Version 0.1.0-preview.7
 .\tools\pack-libreoffice-runtime.ps1 -RuntimeSource C:\Paketler\LibreOffice\win-x64 -Version 0.1.0-preview.2
 ```
 

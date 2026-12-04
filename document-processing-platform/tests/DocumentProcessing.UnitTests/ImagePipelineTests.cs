@@ -16,6 +16,7 @@ public sealed class ImagePipelineTests
     [InlineData("quadrants.png", 1)]
     [InlineData("quadrants.bmp", 1)]
     [InlineData("pages-tiff_lzw.tif", 3)]
+    [InlineData("animated.gif", 1)]
     public async Task Orchestrator_DetectsConvertsAndStoresRealImagePdf(string name, int pages)
     {
         byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", name));

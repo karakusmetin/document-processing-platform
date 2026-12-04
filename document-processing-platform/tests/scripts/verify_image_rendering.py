@@ -52,6 +52,17 @@ pdf=PdfReader(pdf_path('quadrants.jpg'))
 images=pdf.pages[0]['/Resources']['/XObject'].get_object()
 assert any(v.get_object().get('/Filter')=='/DCTDecode' and v.get_object()._data==source for v in images.values()),'JPEG recompressed'
 print('JPEG original compressed bytes preserved')
+if pdf_path('animated.gif').exists():
+    assert len(PdfReader(pdf_path('animated.gif')).pages)==1
+    animated=render('animated.gif')
+    assert animated.getpixel((animated.width//2,animated.height//2))==(255,0,0),'GIF must show the first red frame, not later blue frame'
+    transparent=render('transparent.gif')
+    assert transparent.getpixel((0,0))==(255,255,255),'GIF transparency must show PDF white background'
+    assert transparent.getpixel((transparent.width//2,transparent.height//2))==(0,255,0)
+    print('GIF first frame and transparency preserved')
+if pdf_path('attached-pdf.p7s').exists():
+    assert pdf_path('attached-pdf.p7s').read_bytes()==pdf_path('nested-pdf.p7s').read_bytes(),'CMS wrappers changed the embedded PDF'
+    print('Direct and nested CMS preserve identical PDF bytes')
 sheet=Image.new('RGB',(180*8,155*2),'white')
 for n,tile in enumerate(thumbnails):sheet.paste(tile,((n%8)*180,(n//8)*155))
 sheet.save(output/'orientation-contact-sheet.png')

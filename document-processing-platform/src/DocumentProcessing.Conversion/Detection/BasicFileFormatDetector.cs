@@ -14,7 +14,7 @@ public sealed class BasicFileFormatDetector : IFileFormatDetector
         long position = source.Position;
         try
         {
-            byte[] header = new byte[8];
+            byte[] header = new byte[32];
             int read = 0;
             while (read < header.Length)
             {
@@ -23,6 +23,13 @@ public sealed class BasicFileFormatDetector : IFileFormatDetector
                 read += count;
             }
             if (read >= 5 && header.AsSpan(0, 5).SequenceEqual("%PDF-"u8)) return FileFormat.Pdf;
+            int cmsOidOffset = 2;
+            if (read >= 2 && (header[1] & 0x80) != 0)
+                cmsOidOffset += header[1] & 0x7F;
+            bool cmsHeader = read >= cmsOidOffset + 11 && header[0] == 0x30 &&
+                header.AsSpan(cmsOidOffset, 11).SequenceEqual(new byte[] { 6, 9, 42, 134, 72, 134, 247, 13, 1, 7, 2 });
+            if (cmsHeader || string.Equals(Path.GetExtension(declaredFileName), ".p7s", StringComparison.OrdinalIgnoreCase))
+                return FileFormat.Cms;
             FileFormat? declared = FileFormat.ConvertibleFormats.Values.FirstOrDefault(f =>
                 string.Equals(f.DefaultExtension, Path.GetExtension(declaredFileName), StringComparison.OrdinalIgnoreCase));
             if (declared is null) return FileFormat.Unknown;
@@ -31,8 +38,9 @@ public sealed class BasicFileFormatDetector : IFileFormatDetector
                 bool imageMatches = declared.Name switch
                 {
                     "jpg" or "jpeg" => read >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF,
-                    "png" => read == 8 && header.AsSpan().SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
+                    "png" => read >= 8 && header.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
                     "bmp" => read >= 2 && header[0] == 0x42 && header[1] == 0x4D,
+                    "gif" => read >= 6 && (header.AsSpan(0, 6).SequenceEqual("GIF87a"u8) || header.AsSpan(0, 6).SequenceEqual("GIF89a"u8)),
                     "tif" or "tiff" => read >= 4 &&
                         (header.AsSpan(0, 4).SequenceEqual(new byte[] { 0x49, 0x49, 42, 0 }) ||
                          header.AsSpan(0, 4).SequenceEqual(new byte[] { 0x4D, 0x4D, 0, 42 })),

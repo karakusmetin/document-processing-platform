@@ -8,6 +8,7 @@ public sealed record FileFormat(string Name, string MediaType, string DefaultExt
     public static readonly FileFormat Pdf = new("pdf", "application/pdf", ".pdf");
     public static readonly FileFormat Text = new("txt", "text/plain", ".txt");
     public static readonly FileFormat Csv = new("csv", "text/csv", ".csv");
+    public static readonly FileFormat Cms = new("p7s", "application/pkcs7-signature", ".p7s");
     public static readonly FileFormat Unknown = new("unknown", "application/octet-stream", string.Empty);
 
     public static IReadOnlyDictionary<DocumentType, FileFormat> OfficeFormats { get; } =
@@ -36,6 +37,7 @@ public sealed record FileFormat(string Name, string MediaType, string DefaultExt
             [DocumentType.Jpg] = new("jpg", "image/jpeg", ".jpg"),
             [DocumentType.Png] = new("png", "image/png", ".png"),
             [DocumentType.Bmp] = new("bmp", "image/bmp", ".bmp"),
+            [DocumentType.Gif] = new("gif", "image/gif", ".gif"),
             [DocumentType.Tiff] = new("tiff", "image/tiff", ".tiff"),
             [DocumentType.Tif] = new("tif", "image/tiff", ".tif")
         });

@@ -36,7 +36,7 @@ builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
 builder.Services.AddImageConversion(builder.Configuration);
-builder.Services.AddDocumentConversion();
+builder.Services.AddDocumentConversion(builder.Configuration);
 
 using IHost host = builder.Build();
 await host.StartAsync();

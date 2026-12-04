@@ -8,7 +8,7 @@ namespace DocumentProcessing.Converters.Image.DependencyInjection;
 /// <summary>Registers the packaged raster image conversion engine.</summary>
 public static class ServiceCollectionExtensions
 {
-    /// <summary>Adds JPEG, PNG, BMP and TIFF conversion without an external application.</summary>
+    /// <summary>Adds JPEG, PNG, BMP, GIF and TIFF conversion without an external application.</summary>
     public static IServiceCollection AddImageConversion(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<ImageConversionOptions>()

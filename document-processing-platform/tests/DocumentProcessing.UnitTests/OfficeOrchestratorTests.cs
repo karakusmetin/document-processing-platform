@@ -190,7 +190,7 @@ public sealed class OfficeOrchestratorTests
     [Fact]
     public async Task PdfProviderPath_IsPreserved()
     {
-        byte[] pdf = "%PDF-1.7\n"u8.ToArray();
+        byte[] pdf = ValidPdf();
         Store store = new();
         ConversionOrchestrator orchestrator = CreateOrchestrator(new Source(pdf), store, [new PdfPassThroughProvider()], []);
         var result = await orchestrator.ExecuteAsync(Request(DocumentType.Docx) with { SourceFileName = "file.pdf" }, CancellationToken.None);
@@ -245,6 +245,15 @@ public sealed class OfficeOrchestratorTests
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }
 
+    private static byte[] ValidPdf()
+    {
+        using PdfSharp.Pdf.PdfDocument document = new();
+        document.AddPage();
+        using MemoryStream output = new();
+        document.Save(output, false);
+        return output.ToArray();
+    }
+
     private sealed class RecordingRunner : IExternalProcessRunner
     {
         public ProcessRunRequest? Request { get; private set; }
@@ -257,7 +266,7 @@ public sealed class OfficeOrchestratorTests
             string profileUri = profileArgument["-env:UserInstallation=".Length..];
             ProfileTemplateMarkerWasCopied = File.Exists(Path.Combine(new Uri(profileUri).LocalPath, "template.marker"));
             int index = request.Arguments.ToList().IndexOf("--outdir");
-            await File.WriteAllBytesAsync(Path.Combine(request.Arguments[index + 1], "document.pdf"), "%PDF-1.7\n"u8.ToArray(), token);
+            await File.WriteAllBytesAsync(Path.Combine(request.Arguments[index + 1], "document.pdf"), ValidPdf(), token);
             return new() { ExitCode = 0, StandardError = string.Empty, TimedOut = false };
         }
     }
@@ -394,7 +403,7 @@ public sealed class OfficeOrchestratorTests
         public ConverterRequest? Request { get; private set; }
         public CancellationToken Token { get; private set; }
         public CancellationTokenSource? Cancel { get; init; }
-        public ConverterResult Result { get; init; } = new() { IsSuccessful = true, DocumentType = DocumentType.Pdf, Content = "%PDF-1.7\n"u8.ToArray() };
+        public ConverterResult Result { get; init; } = new() { IsSuccessful = true, DocumentType = DocumentType.Pdf, Content = ValidPdf() };
         public bool CanConvert(DocumentType source, DocumentType target) => FileFormat.ConvertibleFormats.ContainsKey(source) && target == DocumentType.Pdf;
         public Task<ConverterResult> ConvertAsync(ConverterRequest request, CancellationToken cancellationToken = default)
         {

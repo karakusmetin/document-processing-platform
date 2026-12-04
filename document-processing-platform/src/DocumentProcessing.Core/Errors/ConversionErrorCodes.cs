@@ -9,6 +9,9 @@ public static class ConversionErrorCodes
     public const string UnsupportedFormat = "UNSUPPORTED_FORMAT";
     public const string SourceFileCorrupted = "SOURCE_FILE_CORRUPTED";
     public const string ImageLimitExceeded = "IMAGE_LIMIT_EXCEEDED";
+    public const string ContainerLimitExceeded = "CONTAINER_LIMIT_EXCEEDED";
+    public const string SignedContentMissing = "SIGNED_CONTENT_MISSING";
+    public const string EmbeddedFormatUnsupported = "EMBEDDED_FORMAT_UNSUPPORTED";
     public const string ProviderUnavailable = "PROVIDER_UNAVAILABLE";
     public const string RuntimeNotFound = "RUNTIME_NOT_FOUND";
     public const string InputNotFound = "INPUT_NOT_FOUND";

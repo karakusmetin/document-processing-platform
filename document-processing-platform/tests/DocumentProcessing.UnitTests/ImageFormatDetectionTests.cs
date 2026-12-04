@@ -12,7 +12,8 @@ public sealed class ImageFormatDetectionTests
     [InlineData("pages-raw.tif", "source.tiff", "tiff")]
     [InlineData("quadrants.png", "source.jpg", "unknown")]
     [InlineData("quadrants.jpg", "source.png", "unknown")]
-    [InlineData("deferred.gif", "source.gif", "unknown")]
+    [InlineData("deferred.gif", "source.gif", "gif")]
+    [InlineData("quadrants.png", "source.gif", "unknown")]
     public async Task Detect_ValidatesImageFamilyAndPreservesStreamPosition(string fixture, string name, string expected)
     {
         byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Images", fixture));

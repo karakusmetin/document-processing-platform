@@ -66,4 +66,7 @@
   <data name="IMAGE_LIMIT_EXCEEDED" xml:space="preserve">
     <value>The image exceeds the configured size, pixel or page limits.</value>
   </data>
+  <data name="CONTAINER_LIMIT_EXCEEDED" xml:space="preserve"><value>The signed container exceeds the configured size or nesting limits.</value></data>
+  <data name="SIGNED_CONTENT_MISSING" xml:space="preserve"><value>The signature contains no document. The original signed content is required.</value></data>
+  <data name="EMBEDDED_FORMAT_UNSUPPORTED" xml:space="preserve"><value>The embedded document format is unsupported or cannot be safely identified.</value></data>
 </root>

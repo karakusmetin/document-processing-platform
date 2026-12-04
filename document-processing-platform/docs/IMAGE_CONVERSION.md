@@ -1,6 +1,6 @@
 # Görsel dosyalarının PDF gösterim kopyası
 
-`DocumentProcessing.Converters.Image` yönetilen paket sürümü `0.1.0-preview.6` ile JPEG/JPG, PNG, BMP ve klasik çok sayfalı TIFF/TIF dosyalarını PDF'ye dönüştürür. GIF, WebP, BigTIFF, SVG, HEIC, OCR ve P7S bu sürümün kapsamı dışındadır.
+`DocumentProcessing.Converters.Image` yönetilen paket sürümü `0.1.0-preview.7` ile JPEG/JPG, PNG, BMP, GIF ve klasik çok sayfalı TIFF/TIF dosyalarını PDF'ye dönüştürür. WebP, BigTIFF, SVG, HEIC ve OCR kapsam dışındadır. P7S kapsayıcısını açma işi Image motorunda değil, Conversion paketindeki CMS sağlayıcısındadır.
 
 ## Kullanım
 
@@ -16,9 +16,11 @@ Worker ile Console/Polling/NuGet örneklerinde kayıt eklenmiştir. Mevcut NuGet
 ## Görünüm ve sınırlar
 
 - Her kaynak görüntü/TIFF sayfası bir PDF sayfasıdır. Sabit A4'e sıkıştırılmaz; en-boy oranı korunur.
+- GIF için EdiTT'nin OCR'sız `Bitmap → Image.GetInstance(..., Bmp) → PDF` yoluyla uyumlu ilk kare gösterimi kullanılır. Animasyonun bütün kareleri ayrı sayfalara aktarılmaz. Statik, animasyonlu ve saydam GIF test edilir.
 - Fiziksel boyut: `piksel * 72 / DPI`. JPEG/PNG/BMP çözünürlüğünü PDFsharp okur; metadata yoksa onun 72 DPI davranışı geçerlidir. TIFF'in inç/santimetre birimleri okunur; geçersiz veya eksik çözünürlük için `DefaultDpi` kullanılır.
 - Sekiz EXIF yönü (ayna dahil) PDF dönüşüm matrisiyle uygulanır. JPEG'in sıkıştırılmış byte'ları korunur; PNG/BMP/TIFF kayıpsız PNG ara temsiliyle yazılır. TIFF alfa kanalları associated-alpha semantiğiyle işlenir.
 - Kareler sırayla açılır. Piksel ve sayfa sınırı aşılırsa görüntü küçültülmez, `IMAGE_LIMIT_EXCEEDED` döner. Sonraki TIFF dizini bozuksa eksik PDF başarılı sayılmaz.
+- Ortak adapter, motorun `IConverterInputLimit` sınırını dosyanın tamamını belleğe almadan uygular. Seekable kaynak hiç kopyalanmadan, diğer kaynak en fazla sınır+1 byte okunarak reddedilir.
 - İptal çözümlemeden önce, TIFF sayfaları/satırları arasında ve PDF kaydından önce/sonra kontrol edilir. Devam eden tek native codec çağrısı zorla kesilmez; bu API kesin süre/CPU izolasyonu sağlamaz.
 - TIFF varyantları codec desteğiyle sınırlıdır; desteklenmeyen sıkıştırma ve bozuk içerik hata üretir. 16-bit/HDR, CMYK ve ICC renk doğruluğu için bu sürüm baskı provası garantisi vermez; çıktı raster yolu 8-bit RGB/RGBA'dır.
 

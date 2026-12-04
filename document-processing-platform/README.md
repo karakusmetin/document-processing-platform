@@ -53,6 +53,8 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 [Görsel dosyalarını PDF'ye dönüştürme ve dağıtım](docs/IMAGE_CONVERSION.md)
 
+[Format kapsamı, çift yön ve paket güncelleme davranışı](docs/FORMAT_SUPPORT.md)
+
 [EdiTT pilotunda yayın ve yapılandırma](docs/EDITT_PILOT.md)
 
 ## Branch yaklaşımı

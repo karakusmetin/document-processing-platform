@@ -39,25 +39,7 @@ public sealed class ConverterProviderAdapter(
                 $"No converter provider is available for '{sourceFormat.Name}'.");
         }
 
-        using MemoryStream input = new();
-        if (converter is IConverterInputLimit limit)
-        {
-            if (source.CanSeek && source.Length - source.Position > limit.MaxInputBytes)
-                throw new ConverterOperationException(limit.InputLimitErrorCode, "Source exceeds the converter input size limit.");
-            byte[] buffer = new byte[81920];
-            while (true)
-            {
-                long remaining = limit.MaxInputBytes - input.Length;
-                int count = remaining >= buffer.Length ? buffer.Length : (int)remaining + 1;
-                int read = await source.ReadAsync(buffer, 0, count, cancellationToken).ConfigureAwait(false);
-                if (read == 0) break;
-                if (read > remaining)
-                    throw new ConverterOperationException(limit.InputLimitErrorCode, "Source exceeds the converter input size limit.");
-                await input.WriteAsync(buffer, 0, read, cancellationToken).ConfigureAwait(false);
-            }
-        }
-        else
-            await source.CopyToAsync(input, 81920, cancellationToken).ConfigureAwait(false);
+        byte[] input = await new BoundedContentReader().ReadAsync(source, converter as IConverterInputLimit, cancellationToken).ConfigureAwait(false);
         if (input.Length == 0)
         {
             throw new ConverterOperationException(
@@ -68,7 +50,7 @@ public sealed class ConverterProviderAdapter(
         ConverterResult result = await converter.ConvertAsync(
             new ConverterRequest
             {
-                Content = input.ToArray(),
+                Content = input,
                 SourceType = sourceType,
                 TargetType = DocumentType.Pdf
             },

@@ -143,11 +143,27 @@ public sealed class ImageConverterTests
     }
 
     [Theory]
-    [InlineData(DocumentType.Gif)] [InlineData(DocumentType.Webp)] [InlineData(DocumentType.Docx)]
+    [InlineData(DocumentType.Webp)] [InlineData(DocumentType.Docx)]
     public void CanConvert_UnsupportedFormatsStayDisabled(DocumentType type)
     {
         Assert.False(Create().CanConvert(type, DocumentType.Pdf));
         Assert.False(Create().CanConvert(DocumentType.Png, DocumentType.Docx));
+    }
+
+    [Theory]
+    [InlineData("deferred.gif")]
+    [InlineData("animated.gif")]
+    [InlineData("transparent.gif")]
+    public async Task Convert_GifUsesFirstFrameAsOneDisplayPage(string fixture)
+    {
+        Assert.True(Create().CanConvert(DocumentType.Gif, DocumentType.Pdf));
+        ConverterResult result = await Convert(Fixture(fixture), DocumentType.Gif);
+        Assert.True(result.IsSuccessful, result.ErrorMessage);
+        using MemoryStream output = new(result.Content!);
+        using var pdf = PdfReader.Open(output, PdfDocumentOpenMode.Import);
+        Assert.Single(pdf.Pages);
+        Assert.Equal(120, pdf.Pages[0].Width.Point, 2);
+        Assert.Equal(60, pdf.Pages[0].Height.Point, 2);
     }
 
     [Fact]

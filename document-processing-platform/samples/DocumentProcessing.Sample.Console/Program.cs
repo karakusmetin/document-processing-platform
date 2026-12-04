@@ -39,6 +39,7 @@ DocumentType? sourceType = Path.GetExtension(inputPath).ToLowerInvariant() switc
     ".jpeg" => DocumentType.Jpeg,
     ".png" => DocumentType.Png,
     ".bmp" => DocumentType.Bmp,
+    ".gif" => DocumentType.Gif,
     ".tif" => DocumentType.Tif,
     ".tiff" => DocumentType.Tiff,
     _ => null
