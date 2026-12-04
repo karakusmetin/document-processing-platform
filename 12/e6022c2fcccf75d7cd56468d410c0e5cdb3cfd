@@ -1,0 +1,118 @@
+document-processing-platform/src/DocumentProcessing.Core/Errors/ConversionErrorCatalog.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 22-24
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Image/Rendering/ImageFrameReader.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 42-55,153
+document-processing-platform/src/DocumentProcessing.Conversion/Resources/ConversionMessages.resx
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 69-71
+document-processing-platform/tests/DocumentProcessing.UnitTests/OfficeOrchestratorTests.cs
+  s_5513fd9542e3aa::t_7722169ef1f565 248-256
+  s_5513fd9542e3aa::t_a5c52ba8b3a59e 193,269,406
+document-processing-platform/docs/superpowers/plans/2026-12-04-cms-gif-support.md
+  s_5513fd9542e3aa::t_402d229c685b50 17-21,25-30
+  s_5513fd9542e3aa::t_76f9970c738908 31
+  s_5513fd9542e3aa::t_05ad6ef94abb92 1-16,22-24
+document-processing-platform/src/DocumentProcessing.Conversion/Providers/ConverterProviderAdapter.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 42,53
+document-processing-platform/tests/DocumentProcessing.UnitTests/Converters/Image/ImageConverterTests.cs
+  s_5513fd9542e3aa::t_e05e4075fed353 146,153-166
+  s_5513fd9542e3aa::t_ce279951d251a1 167-168
+document-processing-platform/src/DocumentProcessing.Client/DocumentProcessing.Client.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 4
+document-processing-platform/src/DocumentProcessing.Worker/appsettings.json
+  s_5513fd9542e3aa::t_bc8e8545b653f0 79-82
+document-processing-platform/src/DocumentProcessing.Storage/DocumentProcessing.Storage.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 4
+document-processing-platform/tests/scripts/verify_image_rendering.py
+  s_5513fd9542e3aa::t_1cd967b510f336 55-65
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Image/DependencyInjection/ServiceCollectionExtensions.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 11
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Text/DocumentProcessing.Converters.Text.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 13
+document-processing-platform/src/DocumentProcessing.Conversion/DocumentProcessing.Conversion.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 4
+document-processing-platform/tools/pack-converters.ps1
+  s_5513fd9542e3aa::t_bc8e8545b653f0 3
+document-processing-platform/src/DocumentProcessing.Conversion/Options/CmsConversionOptions.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 1-12
+document-processing-platform/docs/NUGET.md
+  s_5513fd9542e3aa::t_1cd967b510f336 7,10
+document-processing-platform/src/DocumentProcessing.Polling/DocumentProcessing.Polling.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 5
+document-processing-platform/src/DocumentProcessing.Conversion/Validation/PdfConversionOutputValidator.cs
+  s_5513fd9542e3aa::t_a5c52ba8b3a59e 2,34-45
+  s_5513fd9542e3aa::t_c2a6823dc5636f 21-27
+document-processing-platform/tests/DocumentProcessing.UnitTests/ImagePipelineTests.cs
+  s_5513fd9542e3aa::t_bc8e8545b653f0 19
+document-processing-platform/src/DocumentProcessing.Core/Errors/ConversionErrorCodes.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 12-14
+document-processing-platform/src/DocumentProcessing.Conversion/DependencyInjection/ServiceCollectionExtensions.cs
+  s_5513fd9542e3aa::t_2715c3bfd923e6 4,10,16-22,26-29,32-36
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/Program.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 39
+document-processing-platform/tests/DocumentProcessing.UnitTests/CmsConversionTests.cs
+  s_5513fd9542e3aa::t_cc90b57096d8d2 133-134,136-160,165,169,175
+  s_5513fd9542e3aa::t_c0c0057def0ad6 1-54,60,63-89,92-132,135,161-164,166-168,170-174,176-221
+  s_5513fd9542e3aa::t_1cd967b510f336 55-59,61-62
+  s_5513fd9542e3aa::t_2715c3bfd923e6 90-91
+document-processing-platform/docs/FORMAT_SUPPORT.md
+  s_5513fd9542e3aa::t_a073e05589d412 1-53,56-70
+  s_5513fd9542e3aa::t_402d229c685b50 54-55
+document-processing-platform/tests/DocumentProcessing.UnitTests/PdfOutputValidationTests.cs
+  s_5513fd9542e3aa::t_b51100eb033bdf 1-26
+document-processing-platform/src/DocumentProcessing.Conversion/Providers/CmsConversionProvider.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 1-55,57-69,71-79,98-100
+  s_5513fd9542e3aa::t_2715c3bfd923e6 56,70,80-97
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/DocumentProcessing.Sample.NuGet.csproj
+  s_5513fd9542e3aa::t_bc8e8545b653f0 10-14
+document-processing-platform/tests/DocumentProcessing.UnitTests/ImageFormatDetectionTests.cs
+  s_5513fd9542e3aa::t_e05e4075fed353 15-16
+document-processing-platform/src/DocumentProcessing.Core/Models/FileFormat.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 40
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 11
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Image/DocumentProcessing.Converters.Image.csproj
+  s_5513fd9542e3aa::t_93589bd7710027 13
+document-processing-platform/src/DocumentProcessing.Conversion/Providers/BoundedContentReader.cs
+  s_5513fd9542e3aa::t_0dcaf8d94d56e4 1-33
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Office/DocumentProcessing.Converters.Office.csproj
+  s_5513fd9542e3aa::t_9d55bcea35c642 13
+document-processing-platform/docs/CMS_CONVERSION.md
+  s_5513fd9542e3aa::t_1cd967b510f336 1-42
+  s_5513fd9542e3aa::t_402d229c685b50 43-44
+document-processing-platform/samples/DocumentProcessing.Sample.Polling/Program.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 45
+document-processing-platform/tests/fixtures/images/generate.py
+  s_5513fd9542e3aa::t_e05e4075fed353 26-31
+document-processing-platform/docs/IMAGE_CONVERSION.md
+  s_5513fd9542e3aa::t_1cd967b510f336 3,19,23
+document-processing-platform/src/DocumentProcessing.Conversion/Detection/BasicFileFormatDetector.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 43
+  s_5513fd9542e3aa::t_2715c3bfd923e6 17,26-32,41
+document-processing-platform/samples/DocumentProcessing.Sample.Console/Program.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 42
+document-processing-platform/src/DocumentProcessing.Worker/Program.cs
+  s_5513fd9542e3aa::t_fdb9311fa3018f 57
+document-processing-platform/README.md
+  s_5513fd9542e3aa::t_bc8e8545b653f0 56-57
+document-processing-platform/src/DocumentProcessing.Contracts/DocumentProcessing.Contracts.csproj
+  s_5513fd9542e3aa::t_6fbabddbfcf2d4 4
+document-processing-platform/src/DocumentProcessing.Core/DocumentProcessing.Core.csproj
+  s_5513fd9542e3aa::t_6c219ace1ba3ae 4
+document-processing-platform/src/DocumentProcessing.Infrastructure.ProcessExecution/DocumentProcessing.Infrastructure.ProcessExecution.csproj
+  s_5513fd9542e3aa::t_89c417f832ab4e 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "12e6022c2fcccf75d7cd56468d410c0e5cdb3cfd",
+  "prompts": {},
+  "sessions": {
+    "s_5513fd9542e3aa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23fee-45dc-7231-a49a-77aff9fba5d9",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "mekarakus <mekarakus@N406264>"
+    }
+  }
+}
