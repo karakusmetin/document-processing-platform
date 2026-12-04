@@ -40,7 +40,24 @@ public sealed class ConverterProviderAdapter(
         }
 
         using MemoryStream input = new();
-        await source.CopyToAsync(input, 81920, cancellationToken);
+        if (converter is IConverterInputLimit limit)
+        {
+            if (source.CanSeek && source.Length - source.Position > limit.MaxInputBytes)
+                throw new ConverterOperationException(limit.InputLimitErrorCode, "Source exceeds the converter input size limit.");
+            byte[] buffer = new byte[81920];
+            while (true)
+            {
+                long remaining = limit.MaxInputBytes - input.Length;
+                int count = remaining >= buffer.Length ? buffer.Length : (int)remaining + 1;
+                int read = await source.ReadAsync(buffer, 0, count, cancellationToken).ConfigureAwait(false);
+                if (read == 0) break;
+                if (read > remaining)
+                    throw new ConverterOperationException(limit.InputLimitErrorCode, "Source exceeds the converter input size limit.");
+                await input.WriteAsync(buffer, 0, read, cancellationToken).ConfigureAwait(false);
+            }
+        }
+        else
+            await source.CopyToAsync(input, 81920, cancellationToken).ConfigureAwait(false);
         if (input.Length == 0)
         {
             throw new ConverterOperationException(

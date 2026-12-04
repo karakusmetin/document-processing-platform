@@ -1,6 +1,7 @@
 using DocumentProcessing.Conversion.DependencyInjection;
 using DocumentProcessing.Converters.Office.DependencyInjection;
 using DocumentProcessing.Converters.Text.DependencyInjection;
+using DocumentProcessing.Converters.Image.DependencyInjection;
 using DocumentProcessing.Storage.DependencyInjection;
 using DocumentProcessing.Worker.DependencyInjection;
 using DocumentProcessing.Worker.LocalConversion;
@@ -52,6 +53,7 @@ else
 builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
+builder.Services.AddImageConversion(builder.Configuration);
 builder.Services.AddDocumentConversion();
 
 switch (mode)

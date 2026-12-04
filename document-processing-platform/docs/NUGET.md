@@ -4,18 +4,20 @@ Dönüşüm kütüphaneleri aynı kaynaktan netstandard2.0 ve net10.0 hedefleriy
 
 ## Paket üretimi
 
+Görsel motorunu içeren güncel yönetilen paket sürümü **0.1.0-preview.6**'dır. `Converters.Image` JPEG/JPG, PNG, BMP ve çok sayfalı TIFF/TIF dönüşümünü sağlar. GIF ve P7S açılmamıştır. Görsel motoru için ayrı sunucu uygulaması kurulmaz; codec bağımlılıkları NuGet/publish ile taşınır. `AddImageConversion(configuration)` ile kaydedilir. [Kapsam ve dağıtım](IMAGE_CONVERSION.md).
+
 ```powershell
-.\tools\pack-converters.ps1 -Version 0.1.0-preview.5
+.\tools\pack-converters.ps1 -Version 0.1.0-preview.6
 .\tools\pack-libreoffice-runtime.ps1 -RuntimeSource C:\Paketler\LibreOffice\win-x64 -Version 0.1.0-preview.2
 ```
 
 RuntimeSource, tools/libreoffice akışıyla önceden hazırlanmış tam Windows x64 dağıtımıdır. Runtime paketini üreten makinede kullanılır. Paketler artifacts/packages klasörüne yazılır. Aynı sürüm yeniden yayımlanmak yerine yeni sürüm numarasıyla üretilmelidir.
 
-27 Kasım 2026 görünüm düzeltmesi için yönetilen paket sürümü **0.1.0-preview.5**, LibreOffice native runtime sürümü **0.1.0-preview.2**'dir. Önceki preview.2 runtime kuruluysa motor dosyalarını tekrar üretmek veya sunucuya aktarmak gerekmez. Preview.3/preview.4 bu çalışma sırasında yerel doğrulama için üretilmiştir; son test sürümü preview.5'tir.
+27 Kasım 2026 görünüm düzeltmesi **0.1.0-preview.5** ile yayıma hazırlanmıştı; aynı düzeltme preview.6'da korunur. LibreOffice native runtime sürümü **0.1.0-preview.2**'dir. Önceki preview.2 runtime kuruluysa motor dosyalarını tekrar üretmek veya sunucuya aktarmak gerekmez. Preview.3/preview.4 önceki çalışmanın yerel hazırlık sürümleridir.
 
 DOCX yüzen tablo düzeltmesi `LibreOffice:UsePersistentProcess=true` olan UNO yolunda uygulanır. EdiTT Worker ve NuGet örneği bunu zaten açar. Ayrı CLI dönüşüm yolu bu düzeltmeyi uygulamaz. Netstandard2.0 ve net10.0 Office DLL'leri aynı bridge düzeltmesini içerir. Genel ölçeklendirme veya font değiştirme yapılmaz.
 
-İçeriği doğrulanmış DOCX/XLSX/PPTX dosyaları eski .doc/.xls/.ppt uzantısıyla kaydedilmişse aynı belge ailesi içinde doğru motor türüne yönlendirilir. İçerik uyuşmazlıkları, genel ZIP ve makrolu formatlar bu değişiklikle serbest bırakılmaz. HTML, TIFF, imzalı paket ve OCR desteği bu sürüme eklenmemiştir.
+İçeriği doğrulanmış DOCX/XLSX/PPTX dosyaları eski .doc/.xls/.ppt uzantısıyla kaydedilmişse aynı belge ailesi içinde doğru motor türüne yönlendirilir. İçerik uyuşmazlıkları, genel ZIP ve makrolu formatlar bu değişiklikle serbest bırakılmaz. HTML, imzalı paket ve OCR desteği yoktur; TIFF/TIF desteği preview.6 ile Image motoruna eklenmiştir.
 
 ## Başka projede tüketim
 

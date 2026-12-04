@@ -29,8 +29,20 @@ public sealed record FileFormat(string Name, string MediaType, string DefaultExt
             [DocumentType.Csv] = Csv
         });
 
+    public static IReadOnlyDictionary<DocumentType, FileFormat> ImageFormats { get; } =
+        new ReadOnlyDictionary<DocumentType, FileFormat>(new Dictionary<DocumentType, FileFormat>
+        {
+            [DocumentType.Jpeg] = new("jpeg", "image/jpeg", ".jpeg"),
+            [DocumentType.Jpg] = new("jpg", "image/jpeg", ".jpg"),
+            [DocumentType.Png] = new("png", "image/png", ".png"),
+            [DocumentType.Bmp] = new("bmp", "image/bmp", ".bmp"),
+            [DocumentType.Tiff] = new("tiff", "image/tiff", ".tiff"),
+            [DocumentType.Tif] = new("tif", "image/tiff", ".tif")
+        });
+
     public static IReadOnlyDictionary<DocumentType, FileFormat> ConvertibleFormats { get; } =
         new ReadOnlyDictionary<DocumentType, FileFormat>(OfficeFormats
             .Concat(TextFormats)
+            .Concat(ImageFormats)
             .ToDictionary(pair => pair.Key, pair => pair.Value));
 }

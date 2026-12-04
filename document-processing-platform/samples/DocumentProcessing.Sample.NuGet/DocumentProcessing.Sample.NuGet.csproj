@@ -7,10 +7,11 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DocumentProcessing.Conversion" Version="0.1.0-preview.5" />
-    <PackageReference Include="DocumentProcessing.Storage" Version="0.1.0-preview.5" />
-    <PackageReference Include="DocumentProcessing.Converters.Office" Version="0.1.0-preview.5" />
-    <PackageReference Include="DocumentProcessing.Converters.Text" Version="0.1.0-preview.5" />
+    <PackageReference Include="DocumentProcessing.Conversion" Version="0.1.0-preview.6" />
+    <PackageReference Include="DocumentProcessing.Storage" Version="0.1.0-preview.6" />
+    <PackageReference Include="DocumentProcessing.Converters.Office" Version="0.1.0-preview.6" />
+    <PackageReference Include="DocumentProcessing.Converters.Text" Version="0.1.0-preview.6" />
+    <PackageReference Include="DocumentProcessing.Converters.Image" Version="0.1.0-preview.6" />
     <PackageReference Include="DocumentProcessing.Runtime.LibreOffice.WinX64" Version="0.1.0-preview.2" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
   </ItemGroup>

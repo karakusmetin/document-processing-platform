@@ -12,6 +12,7 @@
     <ProjectReference Include="..\DocumentProcessing.Conversion\DocumentProcessing.Conversion.csproj" />
     <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Office\DocumentProcessing.Converters.Office.csproj" />
     <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Text\DocumentProcessing.Converters.Text.csproj" />
+    <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Image\DocumentProcessing.Converters.Image.csproj" />
     <ProjectReference Include="..\DocumentProcessing.Storage\DocumentProcessing.Storage.csproj" />
     <ProjectReference Include="..\RabbitMq\Queue.Messaging.Abstractions\Queue.Messaging.Abstractions.csproj" />
     <ProjectReference Include="..\RabbitMq\Queue.Messaging.RabbitMq\Queue.Messaging.RabbitMq.csproj" />

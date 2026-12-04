@@ -10,6 +10,7 @@
 		<ProjectReference Include="..\..\src\DocumentProcessing.Core\DocumentProcessing.Core.csproj" />
 		<ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Office\DocumentProcessing.Converters.Office.csproj" />
 		<ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Text\DocumentProcessing.Converters.Text.csproj" />
+		<ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Image\DocumentProcessing.Converters.Image.csproj" />
 		<PackageReference Include="Microsoft.Extensions.Hosting" />
 	</ItemGroup>
 	<ItemGroup>

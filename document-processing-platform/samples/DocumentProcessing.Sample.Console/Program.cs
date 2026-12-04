@@ -2,6 +2,7 @@ using System.Diagnostics;
 using DocumentProcessing.Contracts.Converter;
 using DocumentProcessing.Converters.Office.DependencyInjection;
 using DocumentProcessing.Converters.Text.DependencyInjection;
+using DocumentProcessing.Converters.Image.DependencyInjection;
 using DocumentProcessing.Core.Abstractions;
 using DocumentProcessing.Core.Errors;
 using Microsoft.Extensions.Configuration;
@@ -34,6 +35,12 @@ DocumentType? sourceType = Path.GetExtension(inputPath).ToLowerInvariant() switc
     ".pptx" => DocumentType.Pptx,
     ".txt" => DocumentType.Txt,
     ".csv" => DocumentType.Csv,
+    ".jpg" => DocumentType.Jpg,
+    ".jpeg" => DocumentType.Jpeg,
+    ".png" => DocumentType.Png,
+    ".bmp" => DocumentType.Bmp,
+    ".tif" => DocumentType.Tif,
+    ".tiff" => DocumentType.Tiff,
     _ => null
 };
 
@@ -55,6 +62,7 @@ if (OperatingSystem.IsLinux())
 
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
+builder.Services.AddImageConversion(builder.Configuration);
 
 using IHost host = builder.Build();
 

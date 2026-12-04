@@ -26,6 +26,20 @@ public sealed class BasicFileFormatDetector : IFileFormatDetector
             FileFormat? declared = FileFormat.ConvertibleFormats.Values.FirstOrDefault(f =>
                 string.Equals(f.DefaultExtension, Path.GetExtension(declaredFileName), StringComparison.OrdinalIgnoreCase));
             if (declared is null) return FileFormat.Unknown;
+            if (FileFormat.ImageFormats.Values.Contains(declared))
+            {
+                bool imageMatches = declared.Name switch
+                {
+                    "jpg" or "jpeg" => read >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF,
+                    "png" => read == 8 && header.AsSpan().SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
+                    "bmp" => read >= 2 && header[0] == 0x42 && header[1] == 0x4D,
+                    "tif" or "tiff" => read >= 4 &&
+                        (header.AsSpan(0, 4).SequenceEqual(new byte[] { 0x49, 0x49, 42, 0 }) ||
+                         header.AsSpan(0, 4).SequenceEqual(new byte[] { 0x4D, 0x4D, 0, 42 })),
+                    _ => false
+                };
+                return imageMatches ? declared : FileFormat.Unknown;
+            }
             if (declared == FileFormat.Text || declared == FileFormat.Csv)
                 return Array.IndexOf(header, (byte)0, 0, read) >= 0 ? FileFormat.Unknown : declared;
             if (read >= 5 && header.AsSpan(0, 5).SequenceEqual("{\\rtf"u8))

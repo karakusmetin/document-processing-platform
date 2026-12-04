@@ -2,6 +2,7 @@ using DocumentProcessing.Storage.DependencyInjection;
 using DocumentProcessing.Conversion.DependencyInjection;
 using DocumentProcessing.Converters.Office.DependencyInjection;
 using DocumentProcessing.Converters.Text.DependencyInjection;
+using DocumentProcessing.Converters.Image.DependencyInjection;
 using DocumentProcessing.Core.Abstractions;
 using DocumentProcessing.Core.Models;
 using Microsoft.Extensions.Configuration;
@@ -34,6 +35,7 @@ builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
+builder.Services.AddImageConversion(builder.Configuration);
 builder.Services.AddDocumentConversion();
 
 using IHost host = builder.Build();

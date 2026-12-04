@@ -63,4 +63,7 @@
   <data name="UNEXPECTED_ERROR" xml:space="preserve">
     <value>An unexpected conversion error occurred.</value>
   </data>
+  <data name="IMAGE_LIMIT_EXCEEDED" xml:space="preserve">
+    <value>The image exceeds the configured size, pixel or page limits.</value>
+  </data>
 </root>

@@ -10,7 +10,7 @@
 
 		<IsPackable>true</IsPackable>
 		<PackageId>DocumentProcessing.Converters.Image</PackageId>
-		<Version>0.1.0-preview.5</Version>
+		<Version>0.1.0-preview.6</Version>
 		<Authors>Document Processing</Authors>
 
 		<Description>
@@ -30,6 +30,15 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\DocumentProcessing.Contracts\DocumentProcessing.Contracts.csproj" />
+		<ProjectReference Include="..\..\DocumentProcessing.Core\DocumentProcessing.Core.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="PDFsharp" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" />
+		<PackageReference Include="SkiaSharp" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+		<PackageReference Include="BitMiracle.LibTiff.NET" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
 	</ItemGroup>
 
 </Project>

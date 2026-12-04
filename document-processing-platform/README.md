@@ -51,6 +51,8 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 [NuGet paketlerini üretme ve uygulama içinden kullanma](docs/NUGET.md)
 
+[Görsel dosyalarını PDF'ye dönüştürme ve dağıtım](docs/IMAGE_CONVERSION.md)
+
 [EdiTT pilotunda yayın ve yapılandırma](docs/EDITT_PILOT.md)
 
 ## Branch yaklaşımı

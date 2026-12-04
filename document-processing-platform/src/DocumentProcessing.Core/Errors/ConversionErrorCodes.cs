@@ -8,6 +8,7 @@ public static class ConversionErrorCodes
     public const string SourceReadFailed = "SOURCE_READ_FAILED";
     public const string UnsupportedFormat = "UNSUPPORTED_FORMAT";
     public const string SourceFileCorrupted = "SOURCE_FILE_CORRUPTED";
+    public const string ImageLimitExceeded = "IMAGE_LIMIT_EXCEEDED";
     public const string ProviderUnavailable = "PROVIDER_UNAVAILABLE";
     public const string RuntimeNotFound = "RUNTIME_NOT_FOUND";
     public const string InputNotFound = "INPUT_NOT_FOUND";

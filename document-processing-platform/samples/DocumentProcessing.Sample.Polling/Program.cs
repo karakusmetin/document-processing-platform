@@ -1,6 +1,7 @@
 using DocumentProcessing.Conversion.DependencyInjection;
 using DocumentProcessing.Converters.Office.DependencyInjection;
 using DocumentProcessing.Converters.Text.DependencyInjection;
+using DocumentProcessing.Converters.Image.DependencyInjection;
 using DocumentProcessing.Core.Models;
 using DocumentProcessing.Polling;
 using DocumentProcessing.Sample.Polling;
@@ -40,6 +41,7 @@ builder.Configuration["LibreOffice:ExecutableRelativePath"] ??=
 builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
+builder.Services.AddImageConversion(builder.Configuration);
 builder.Services.AddDocumentConversion();
 builder.Services.AddSingleton<IConversionJobStore>(services =>
     new LocalSampleJobStore(inputFileNames, services.GetRequiredService<IHostApplicationLifetime>()));

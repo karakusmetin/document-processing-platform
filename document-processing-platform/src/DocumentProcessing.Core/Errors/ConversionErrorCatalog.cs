@@ -17,6 +17,8 @@ public static class ConversionErrorCatalog
                 new(ConversionErrorCodes.UnsupportedFormat, false),
             [ConversionErrorCodes.SourceFileCorrupted] =
                 new(ConversionErrorCodes.SourceFileCorrupted, false),
+            [ConversionErrorCodes.ImageLimitExceeded] =
+                new(ConversionErrorCodes.ImageLimitExceeded, false),
             [ConversionErrorCodes.ProviderUnavailable] =
                 new(ConversionErrorCodes.ProviderUnavailable, true),
             [ConversionErrorCodes.RuntimeNotFound] =
