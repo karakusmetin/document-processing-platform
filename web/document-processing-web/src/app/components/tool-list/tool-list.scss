@@ -1,0 +1,138 @@
+.tools {
+  scroll-margin-top: 2rem;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading > div > p {
+  margin: 0 0 0.75rem;
+  color: var(--color-burgundy);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h2 {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.section-copy {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-medium);
+}
+
+.tool-card {
+  min-height: 15rem;
+  padding: 1.75rem;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+}
+
+.tool-card:nth-child(3n) {
+  border-right: 0;
+}
+
+.tool-card:nth-child(n + 4) {
+  border-bottom: 0;
+}
+
+.tool-card span {
+  color: var(--color-blue-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.tool-card:nth-child(even) {
+  background: color-mix(in srgb, var(--color-blue-pale) 62%, transparent);
+}
+
+.tool-card h3 {
+  margin: 3.5rem 0 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.tool-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 56rem) {
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tool-card:nth-child(3n) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .tool-card:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .tool-card:nth-child(n) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tool-card:nth-child(n + 5) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 38rem) {
+  .section-heading,
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    gap: 1.25rem;
+  }
+
+  .tool-card {
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tool-card:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .tool-card:last-child {
+    border-bottom: 0;
+  }
+
+  .tool-card h3 {
+    margin-top: 2rem;
+  }
+}
