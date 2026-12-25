@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DocumentProcessing.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DocumentProcessing.Contracts\DocumentProcessing.Contracts.csproj" />
+    <ProjectReference Include="..\DocumentProcessing.Core\DocumentProcessing.Core.csproj" />
+    <ProjectReference Include="..\DocumentProcessing.Conversion\DocumentProcessing.Conversion.csproj" />
+    <ProjectReference Include="..\DocumentProcessing.Storage\DocumentProcessing.Storage.csproj" />
+    <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Office\DocumentProcessing.Converters.Office.csproj" />
+    <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Text\DocumentProcessing.Converters.Text.csproj" />
+    <ProjectReference Include="..\Converters\DocumentProcessing.Converters.Image\DocumentProcessing.Converters.Image.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LibreOfficeWindowsRuntimeRoot)' != ''">
+    <None Include="$(LibreOfficeWindowsRuntimeRoot)\**\*"
+          Link="runtimes\libreoffice\win-x64\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

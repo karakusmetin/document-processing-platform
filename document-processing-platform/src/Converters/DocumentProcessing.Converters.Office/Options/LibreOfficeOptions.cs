@@ -7,5 +7,7 @@ public sealed class LibreOfficeOptions
     public string ExecutableRelativePath { get; init; } = string.Empty;
     public string ProfileTemplateRelativePath { get; init; } = "profile-template.zip";
     public int TimeoutSeconds { get; init; } = 60;
+    public bool UsePersistentProcess { get; init; }
+    public int StartupTimeoutSeconds { get; init; } = 90;
     public string? WorkspaceRoot { get; init; }
 }

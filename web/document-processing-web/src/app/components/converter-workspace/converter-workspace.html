@@ -1,0 +1,152 @@
+<section class="converter" id="converter" aria-labelledby="converter-title">
+  <h2 class="visually-hidden" id="converter-title">Belgeleri PDF'e dönüştür</h2>
+  <div class="format-row" aria-label="Dönüşüm formatı">
+    <div class="format-card">
+      <span>Kaynak</span>
+      <strong>{{ sourceFormat() }}</strong>
+    </div>
+
+    <div class="direction" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M4 12h16m-4-4 4 4-4 4" />
+      </svg>
+    </div>
+
+    <div class="format-card format-card--target">
+      <span>Hedef</span>
+      <strong>{{ targetFormat() }}</strong>
+    </div>
+  </div>
+
+  <div
+    class="drop-zone"
+    [class.drop-zone--active]="isDragging()"
+    [class.drop-zone--selected]="selectedFiles().length > 0"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <input
+      #fileInput
+      class="visually-hidden"
+      id="document-file"
+      type="file"
+      multiple
+      [disabled]="isConverting()"
+      accept=".doc,.docx,.rtf,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.jpg,.jpeg,.png,.bmp,.gif,.tif,.tiff,.p7s"
+      aria-describedby="file-rules file-feedback"
+      (change)="onFileInput($event)"
+    />
+
+    @if (selectedFiles().length > 0) {
+      <div class="selected-files">
+        <div class="file-list-header">
+          <div>
+            <p class="file-list-title">{{ selectedFiles().length }} dosya seçildi</p>
+            <p>Farklı dosya türleri aynı PDF paketinde hazırlanabilir.</p>
+          </div>
+          <div class="file-list-actions">
+            <button
+              class="secondary-action"
+              type="button"
+              [disabled]="isConverting() || selectedFiles().length >= 10"
+              (click)="fileInput.click()"
+            >
+              Dosya ekle
+            </button>
+            <button
+              class="secondary-action secondary-action--danger"
+              type="button"
+              [disabled]="isConverting()"
+              (click)="clearFiles()"
+            >
+              Tümünü kaldır
+            </button>
+          </div>
+        </div>
+
+        <ul class="file-list" aria-label="Dönüştürülecek dosyalar">
+          @for (item of selectedFiles(); track item.id) {
+            <li class="selected-file">
+              <div class="file-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <path d="M6 2h8l4 4v16H6zM14 2v5h5" />
+                </svg>
+              </div>
+              <div class="file-details">
+                <p class="file-name">{{ item.file.name }}</p>
+                <p class="file-meta">{{ item.extension }} · {{ formattedFileSize(item.file.size) }}</p>
+                @if (item.error) {
+                  <p class="file-error">{{ item.error }}</p>
+                }
+              </div>
+              <span
+                class="file-status"
+                [class.file-status--active]="item.state === 'converting'"
+                [class.file-status--complete]="item.state === 'completed'"
+                [class.file-status--error]="item.state === 'failed'"
+              >
+                {{ statusLabel(item.state) }}
+              </span>
+              <button
+                class="remove-file"
+                type="button"
+                [disabled]="isConverting()"
+                [attr.aria-label]="item.file.name + ' dosyasını kaldır'"
+                (click)="removeFile(item.id)"
+              >
+                Kaldır
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <div class="upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="42" height="42">
+          <path d="M6 2h8l4 4v16H6zM14 2v5h5M12 17V9m-3 3 3-3 3 3" />
+        </svg>
+      </div>
+      <p class="drop-title">Dosyalarınızı buraya bırakın</p>
+      <p>veya bilgisayarınızdan birden fazla dosya seçin</p>
+      <button class="file-picker" type="button" (click)="fileInput.click()">Dosya seç</button>
+      <p class="file-rules" id="file-rules">
+        <span>DOC, DOCX, RTF, XLS, XLSX, PPT, PPTX</span>
+        <span>TXT, CSV, JPG, JPEG, PNG, BMP, GIF, TIF, TIFF, P7S</span>
+        <strong>En fazla 10 dosya · Dosya başına 25 MB · Toplam 100 MB</strong>
+      </p>
+    }
+  </div>
+
+  <div class="converter-footer">
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" />
+      </svg>
+      Dosyalarınız yalnızca dönüşüm işlemi için kullanılacak.
+    </p>
+    <button
+      class="convert-button"
+      type="button"
+      [disabled]="selectedFiles().length === 0 || isConverting()"
+      [attr.aria-busy]="isConverting()"
+      (click)="requestConversion()"
+    >
+      @if (isConverting()) {
+        <span class="button-spinner" aria-hidden="true"></span>
+        Dönüştürülüyor…
+      } @else {
+        {{ convertButtonLabel() }}
+      }
+    </button>
+  </div>
+
+  <div id="file-feedback" aria-live="polite">
+    @if (errorMessage()) {
+      <p class="feedback feedback--error">{{ errorMessage() }}</p>
+    }
+    @if (statusMessage()) {
+      <p class="feedback feedback--status">{{ statusMessage() }}</p>
+    }
+  </div>
+</section>

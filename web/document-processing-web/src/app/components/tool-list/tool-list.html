@@ -1,0 +1,19 @@
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="section-heading">
+    <div>
+      <p>Desteklenen dönüşümler</p>
+      <h2 id="tools-title">İhtiyacınız olan temel araçlar.</h2>
+    </div>
+    <p class="section-copy">İlk sürüm, mevcut Document Processing altyapısının desteklediği PDF çıktılara odaklanır.</p>
+  </div>
+
+  <div class="tool-grid">
+    @for (tool of tools; track tool.title) {
+      <article class="tool-card">
+        <span>{{ tool.formats }}</span>
+        <h3>{{ tool.title }}</h3>
+        <p>{{ tool.description }}</p>
+      </article>
+    }
+  </div>
+</section>

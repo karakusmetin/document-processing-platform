@@ -39,8 +39,7 @@ public sealed class ConverterProviderAdapter(
                 $"No converter provider is available for '{sourceFormat.Name}'.");
         }
 
-        using MemoryStream input = new();
-        await source.CopyToAsync(input, cancellationToken);
+        byte[] input = await new BoundedContentReader().ReadAsync(source, converter as IConverterInputLimit, cancellationToken).ConfigureAwait(false);
         if (input.Length == 0)
         {
             throw new ConverterOperationException(
@@ -51,7 +50,7 @@ public sealed class ConverterProviderAdapter(
         ConverterResult result = await converter.ConvertAsync(
             new ConverterRequest
             {
-                Content = input.ToArray(),
+                Content = input,
                 SourceType = sourceType,
                 TargetType = DocumentType.Pdf
             },
@@ -80,11 +79,11 @@ public sealed class ConverterProviderAdapter(
 
     private static bool TryGetDocumentType(FileFormat format, out DocumentType documentType)
     {
-        foreach ((DocumentType type, FileFormat registeredFormat) in FileFormat.ConvertibleFormats)
+        foreach (KeyValuePair<DocumentType, FileFormat> entry in FileFormat.ConvertibleFormats)
         {
-            if (registeredFormat == format)
+            if (entry.Value == format)
             {
-                documentType = type;
+                documentType = entry.Key;
                 return true;
             }
         }

@@ -12,7 +12,7 @@ namespace DocumentProcessing.Core.Providers
 
         public async Task<ConverterResult> ConvertAsync(ConverterRequest request, CancellationToken cancellationToken = default)
         {
-            ArgumentNullException.ThrowIfNull(request);
+            if (request is null) throw new ArgumentNullException(nameof(request));
 
             try
             {
