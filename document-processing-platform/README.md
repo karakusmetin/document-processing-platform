@@ -28,6 +28,19 @@ Worker:
 dotnet run --project src/DocumentProcessing.Worker
 ```
 
+HTTP API (yerel web arayüzü için):
+
+```powershell
+dotnet run --project src/DocumentProcessing.Api --launch-profile http
+```
+
+API `http://localhost:5080` adresinde açılır. `POST /api/conversions/pdf` uç noktası
+`multipart/form-data` içindeki `file` alanını mevcut `IConversionOrchestrator` akışına gönderir
+ve başarılı dönüşümde PDF dosyasını yanıt olarak döndürür.
+
+Office dönüşümleri için `runtimes/libreoffice/win-x64` altında paketlenmiş LibreOffice runtime'ı
+bulunmalıdır. Text ve Image motorları ek native kurulum gerektirmez.
+
 Örnek publisher:
 
 ```powershell
@@ -45,7 +58,7 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 ## Solution yapısı
 
-- `src` üretim projeleri. `Converters` Office, Text ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
+- `src` üretim projeleri. `Api` web yüklemelerini HTTP üzerinden orchestrator'a bağlar. `Converters` Office, Text ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
 - `tests` birim ve entegrasyon testleri. RabbitMQ entegrasyon testleri Docker kullanır.
 - `samples` elle deneme uygulamaları. Console tek dosyada motoru çağırır. Polling yerel klasörü işler. Publisher RabbitMQ’ya test isteği gönderir. NuGet örneği paketleri .NET Framework 4.8 ve .NET 10 üzerinden kullanır.
 

@@ -49,6 +49,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentProcessing.Sample.P
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1D1C6305-5450-4144-9A30-41CE97F280A0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentProcessing.Api", "src\DocumentProcessing.Api\DocumentProcessing.Api.csproj", "{DECC0436-EAB5-4B99-A38A-DB47F03F817D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentProcessing.Api.Tests", "tests\DocumentProcessing.Api.Tests\DocumentProcessing.Api.Tests.csproj", "{7898F0EF-5F41-4E0E-8015-BB26242894C2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -127,6 +131,14 @@ Global
 		{334E0B2C-2505-4912-A101-3A54B3DD6526}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{334E0B2C-2505-4912-A101-3A54B3DD6526}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{334E0B2C-2505-4912-A101-3A54B3DD6526}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DECC0436-EAB5-4B99-A38A-DB47F03F817D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DECC0436-EAB5-4B99-A38A-DB47F03F817D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DECC0436-EAB5-4B99-A38A-DB47F03F817D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DECC0436-EAB5-4B99-A38A-DB47F03F817D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7898F0EF-5F41-4E0E-8015-BB26242894C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7898F0EF-5F41-4E0E-8015-BB26242894C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7898F0EF-5F41-4E0E-8015-BB26242894C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7898F0EF-5F41-4E0E-8015-BB26242894C2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -152,6 +164,8 @@ Global
 		{7E90D3E2-9CEF-4DD9-BFDB-88ECD428A75F} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{E61535B8-2C61-4732-ACFB-EE82D4D060F5} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{334E0B2C-2505-4912-A101-3A54B3DD6526} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
+		{DECC0436-EAB5-4B99-A38A-DB47F03F817D} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{7898F0EF-5F41-4E0E-8015-BB26242894C2} = {1D1C6305-5450-4144-9A30-41CE97F280A0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8516ABBC-3A7E-4A1D-AAE8-B76525AD7808}
