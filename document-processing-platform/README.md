@@ -1,6 +1,6 @@
 # Document Processing Platform
 
-DB bağımsız, RabbitMQ tabanlı, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
+RabbitMQ veya kayıt yoklamasıyla çalışan, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
 
 ## İlk hedef
 
@@ -9,7 +9,7 @@ DB bağımsız, RabbitMQ tabanlı, genişletilebilir belge dönüştürme ve gö
 ## Gereksinimler
 
 - .NET SDK 10
-- Docker Desktop veya RabbitMQ 4.x
+- RabbitMQ modu için RabbitMQ 4.x. RabbitMQ entegrasyon testleri için Docker Desktop.
 - Windows üzerinde servis kurulumu için yönetici yetkisi
 
 ## Başlangıç
@@ -28,6 +28,19 @@ Worker:
 dotnet run --project src/DocumentProcessing.Worker
 ```
 
+HTTP API (yerel web arayüzü için):
+
+```powershell
+dotnet run --project src/DocumentProcessing.Api --launch-profile http
+```
+
+API `http://localhost:5080` adresinde açılır. `POST /api/conversions/pdf` uç noktası
+`multipart/form-data` içindeki `file` alanını mevcut `IConversionOrchestrator` akışına gönderir
+ve başarılı dönüşümde PDF dosyasını yanıt olarak döndürür.
+
+Office dönüşümleri için `runtimes/libreoffice/win-x64` altında paketlenmiş LibreOffice runtime'ı
+bulunmalıdır. Text ve Image motorları ek native kurulum gerektirmez.
+
 Örnek publisher:
 
 ```powershell
@@ -45,14 +58,17 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 ## Solution yapısı
 
-- `Contracts`: Taşıma ve domain-bağımsız mesaj sözleşmeleri
-- `Core`: Use-case arayüzleri, sonuç modelleri ve hata kodları
-- `Conversion`: Orchestrator, format detector ve provider seçimi
-- `Messaging.RabbitMq`: RabbitMQ topolojisi, publisher ve consumer
-- `Storage`: Alias tabanlı güvenli file reference çözümleme ve artifact store
-- `Worker`: Windows Service host
-- `Client`: Uygulamalara verilecek sade istemci sözleşmesi
-- `Integration.Editt`: EDITT'e özel adapter; çekirdek bu projeye bağımlı değildir
+- `src` üretim projeleri. `Api` web yüklemelerini HTTP üzerinden orchestrator'a bağlar. `Converters` Office, Text ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
+- `tests` birim ve entegrasyon testleri. RabbitMQ entegrasyon testleri Docker kullanır.
+- `samples` elle deneme uygulamaları. Console tek dosyada motoru çağırır. Polling yerel klasörü işler. Publisher RabbitMQ’ya test isteği gönderir. NuGet örneği paketleri .NET Framework 4.8 ve .NET 10 üzerinden kullanır.
+
+[NuGet paketlerini üretme ve uygulama içinden kullanma](docs/NUGET.md)
+
+[Görsel dosyalarını PDF'ye dönüştürme ve dağıtım](docs/IMAGE_CONVERSION.md)
+
+[Format kapsamı, çift yön ve paket güncelleme davranışı](docs/FORMAT_SUPPORT.md)
+
+[EdiTT pilotunda yayın ve yapılandırma](docs/EDITT_PILOT.md)
 
 ## Branch yaklaşımı
 

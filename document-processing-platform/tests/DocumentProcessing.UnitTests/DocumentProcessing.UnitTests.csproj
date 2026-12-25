@@ -1,7 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
+		<ProjectReference Include="..\..\src\Converters\DocumentProcessing.Converters.Image\DocumentProcessing.Converters.Image.csproj" />
 		<ProjectReference Include="..\..\src\DocumentProcessing.Contracts\DocumentProcessing.Contracts.csproj" />
 		<ProjectReference Include="..\..\src\DocumentProcessing.Conversion\DocumentProcessing.Conversion.csproj" />
+		<ProjectReference Include="..\..\src\DocumentProcessing.Polling\DocumentProcessing.Polling.csproj" />
 		<ProjectReference Include="..\..\src\DocumentProcessing.Worker\DocumentProcessing.Worker.csproj" />
 		<ProjectReference Include="..\..\src\RabbitMq\Queue.Messaging.Abstractions\Queue.Messaging.Abstractions.csproj" />
 		<ProjectReference Include="..\..\src\RabbitMq\Queue.Messaging.RabbitMq\Queue.Messaging.RabbitMq.csproj" />
@@ -17,4 +19,7 @@
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
 	</PropertyGroup>
+	<ItemGroup>
+		<None Include="..\fixtures\images\*" Exclude="..\fixtures\images\*.py" Link="Fixtures\Images\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

@@ -21,7 +21,7 @@ public sealed class ConversionFailureMapper(
         Exception exception,
         ConversionStage stage)
     {
-        ArgumentNullException.ThrowIfNull(exception);
+        if (exception is null) throw new ArgumentNullException(nameof(exception));
 
         logger.LogError(
             exception,

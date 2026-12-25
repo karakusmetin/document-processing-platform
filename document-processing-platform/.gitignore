@@ -10,6 +10,8 @@ temp/
 .env
 TestResults/
 coverage/
+.tmp/
+**/App_Data/
 # Local build and deployment artifacts
 artifacts/
 

@@ -21,7 +21,7 @@ public sealed class ConversionOrchestrator(
         ConversionRequest request,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
+        if (request is null) throw new ArgumentNullException(nameof(request));
         ConversionStage stage = ConversionStage.RequestValidation;
 
         ConversionRequestValidationResult validation = requestValidator.Validate(request);
@@ -35,7 +35,11 @@ public sealed class ConversionOrchestrator(
             cancellationToken.ThrowIfCancellationRequested();
 
             stage = ConversionStage.SourceResolve;
+#if NETSTANDARD2_0
+            using Stream source = await documentSource.OpenReadAsync(
+#else
             await using Stream source = await documentSource.OpenReadAsync(
+#endif
                 request.SourceReference,
                 cancellationToken);
 
@@ -61,7 +65,11 @@ public sealed class ConversionOrchestrator(
                 format,
                 request.Profile,
                 cancellationToken);
+#if NETSTANDARD2_0
+            using Stream converted = conversion.Content;
+#else
             await using Stream converted = conversion.Content;
+#endif
 
             stage = ConversionStage.OutputValidation;
             await outputValidator.ValidateAsync(converted, cancellationToken);
