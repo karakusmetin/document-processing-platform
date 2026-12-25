@@ -1,0 +1,47 @@
+document-processing-platform/src/DocumentProcessing.Api/appsettings.json
+  s_a09fb401f8029f::t_c572c430c3f580 1-41
+document-processing-platform/.gitignore
+  s_a09fb401f8029f::t_9ae77263acb7c2 13-14
+document-processing-platform/src/DocumentProcessing.Api/Program.cs
+  s_a09fb401f8029f::t_c572c430c3f580 1-53
+document-processing-platform/src/DocumentProcessing.Api/Models/ConversionDownload.cs
+  s_a09fb401f8029f::t_c572c430c3f580 1-9
+document-processing-platform/src/DocumentProcessing.Api/appsettings.Development.json
+  s_a09fb401f8029f::t_3249b5465d1019 1-5
+document-processing-platform/src/DocumentProcessing.Api/Endpoints/ConversionEndpoints.cs
+  s_a09fb401f8029f::t_c572c430c3f580 1-136
+document-processing-platform/DocumentProcessing.sln
+  s_a09fb401f8029f::t_3524aec2b0700b 52-55,134-141,167-168
+document-processing-platform/tests/DocumentProcessing.Api.Tests/DocumentProcessing.Api.Tests.csproj
+  s_a09fb401f8029f::t_d792c4ec6f2fd8 1-17
+document-processing-platform/src/DocumentProcessing.Api/Services/DocumentConversionService.cs
+  s_a09fb401f8029f::t_c572c430c3f580 1-154
+document-processing-platform/src/DocumentProcessing.Api/Options/ConversionApiOptions.cs
+  s_a09fb401f8029f::t_c572c430c3f580 1-12
+document-processing-platform/src/DocumentProcessing.Api/DocumentProcessing.Api.csproj
+  s_a09fb401f8029f::t_c572c430c3f580 1-30
+document-processing-platform/README.md
+  s_a09fb401f8029f::t_a423268e1bb614 31-43,61
+document-processing-platform/src/DocumentProcessing.Api/Properties/launchSettings.json
+  s_a09fb401f8029f::t_c572c430c3f580 1-14
+document-processing-platform/tests/DocumentProcessing.Api.Tests/DocumentConversionServiceTests.cs
+  s_a09fb401f8029f::t_4ad922154e2e8e 1,100-101
+  s_a09fb401f8029f::t_d792c4ec6f2fd8 2-3,5,7-17,20,23-30,32-34,37-39,41-55,60-64,67-79,82-83,85,88,97,102-103,108-110,112-114,116-119,121-127,132,134-136
+  s_a09fb401f8029f::t_2bd205ea10c351 4,6,18-19,21-22,31,35-36,40,56-59,65-66,80-81,84,86-87,89-96,98-99,104-107,111,115,120,128-131,133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "767104aebf0927107421931d435fdfcf2a6ce3f0",
+  "prompts": {},
+  "sessions": {
+    "s_a09fb401f8029f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1533f-1d94-7112-8429-955d1c60c14b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "seozdemir <seozdemir@N307488>"
+    }
+  }
+}
