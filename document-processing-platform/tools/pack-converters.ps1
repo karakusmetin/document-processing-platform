@@ -1,6 +1,6 @@
 param(
     [string]$OutputDirectory,
-    [string]$Version = '0.1.0-preview.7'
+    [string]$Version
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path $PSScriptRoot -Parent
@@ -25,7 +25,10 @@ $projects = @(
 foreach ($project in $projects) {
     $name = Split-Path $project -Leaf
     $projectFile = Join-Path $repository "src/$project/$name.csproj"
-    & dotnet pack $projectFile -c Release -o $OutputDirectory "-p:PackageVersion=$Version" --verbosity minimal
+    # Keep each project version unless a coordinated release is explicitly requested.
+    $versionArgs = @()
+    if ($Version) { $versionArgs += "-p:PackageVersion=$Version" }
+    & dotnet pack $projectFile -c Release -o $OutputDirectory @versionArgs --verbosity minimal
     if ($LASTEXITCODE -ne 0) {
         throw "Packaging failed for $name."
     }
