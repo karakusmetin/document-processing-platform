@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+    <Version>0.1.0-preview.8</Version>
+    <Description>HTML to PDF converter with bundled Windows x64 Chromium headless shell.</Description>
+    <ShellRoot>$(MSBuildThisFileDirectory)../../../tools/chromium/runtime/chromium_headless_shell-1260/chrome-headless-shell-win64</ShellRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../DocumentProcessing.Core/DocumentProcessing.Core.csproj" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <None Include="buildTransitive/DocumentProcessing.Converters.Html.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="$(ShellRoot)/**/*" Pack="true" PackagePath="runtimes/chromium/win-x64/"
+          Link="runtimes/chromium/win-x64/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ValidateShell" BeforeTargets="GenerateNuspec;Publish">
+    <Error Condition="!Exists('$(ShellRoot)/chrome-headless-shell.exe') or !Exists('$(ShellRoot)/LICENSE.headless_shell') or !Exists('$(ShellRoot)/icudtl.dat')"
+           Text="Missing Chromium runtime. Run tools/chromium/bootstrap-chromium.ps1." />
+  </Target>
+</Project>
+

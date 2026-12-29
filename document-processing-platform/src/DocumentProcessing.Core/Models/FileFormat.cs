@@ -7,6 +7,7 @@ public sealed record FileFormat(string Name, string MediaType, string DefaultExt
 {
     public static readonly FileFormat Pdf = new("pdf", "application/pdf", ".pdf");
     public static readonly FileFormat Text = new("txt", "text/plain", ".txt");
+    public static readonly FileFormat Html = new("html", "text/html", ".html");
     public static readonly FileFormat Csv = new("csv", "text/csv", ".csv");
     public static readonly FileFormat Cms = new("p7s", "application/pkcs7-signature", ".p7s");
     public static readonly FileFormat Unknown = new("unknown", "application/octet-stream", string.Empty);
@@ -46,5 +47,6 @@ public sealed record FileFormat(string Name, string MediaType, string DefaultExt
         new ReadOnlyDictionary<DocumentType, FileFormat>(OfficeFormats
             .Concat(TextFormats)
             .Concat(ImageFormats)
+            .Concat(new Dictionary<DocumentType, FileFormat> { [DocumentType.Html] = Html })
             .ToDictionary(pair => pair.Key, pair => pair.Value));
 }

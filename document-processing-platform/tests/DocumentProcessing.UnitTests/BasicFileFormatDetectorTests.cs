@@ -45,10 +45,19 @@ public sealed class BasicFileFormatDetectorTests
 
     [Theory]
     [InlineData("<!DOCTYPE html><html><body>sample</body></html>")]
+    [InlineData("\uFEFF  <P class='title'>İçerik</P>")]
+    public async Task DetectAsync_HtmlDocumentOrFragment(string content)
+    {
+        using MemoryStream stream = new(Encoding.UTF8.GetBytes(content));
+        Assert.Equal(FileFormat.Html, await new BasicFileFormatDetector().DetectAsync(stream, "page.html", CancellationToken.None));
+        Assert.Equal(0, stream.Position);
+    }
+
+    [Theory]
     [InlineData("ordinary text")]
     [InlineData("<!DOCTYPE svg><svg/>")]
     [InlineData("<htmlish>not html</htmlish>")]
-    public async Task DetectAsync_HtmlIsNotEnabledByThisRelease(string content)
+    public async Task DetectAsync_RejectsInvalidHtml(string content)
     {
         using MemoryStream stream = new(Encoding.UTF8.GetBytes(content));
 
