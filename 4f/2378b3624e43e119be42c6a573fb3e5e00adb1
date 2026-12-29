@@ -1,0 +1,59 @@
+document-processing-platform/.gitignore
+  s_f4f7404bd6a9a7::t_1cd510650f9546 21
+document-processing-platform/src/DocumentProcessing.Conversion/DocumentProcessing.Conversion.csproj
+  s_f4f7404bd6a9a7::t_0d0a6ef8cc748d 4
+document-processing-platform/src/DocumentProcessing.Core/Models/FileFormat.cs
+  s_f4f7404bd6a9a7::t_1cd510650f9546 10,50
+document-processing-platform/src/DocumentProcessing.Conversion/Detection/BasicFileFormatDetector.cs
+  s_f4f7404bd6a9a7::t_1cd510650f9546 36-42
+document-processing-platform/src/DocumentProcessing.Core/DocumentProcessing.Core.csproj
+  s_f4f7404bd6a9a7::t_0d0a6ef8cc748d 4
+document-processing-platform/tests/DocumentProcessing.UnitTests/BasicFileFormatDetectorTests.cs
+  s_f4f7404bd6a9a7::t_1cd510650f9546 48-56,60
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Html/HtmlConverter.cs
+  s_f4f7404bd6a9a7::t_1fcf8007f3119f 1-74
+document-processing-platform/docs/NUGET.md
+  s_f4f7404bd6a9a7::t_1538cf7a923e38 51
+  s_f4f7404bd6a9a7::t_e75422e44cf3cf 52-67
+document-processing-platform/tools/chromium/bootstrap-chromium.ps1
+  s_f4f7404bd6a9a7::t_0d0a6ef8cc748d 1-13
+document-processing-platform/tools/pack-converters.ps1
+  s_f4f7404bd6a9a7::t_1fcf8007f3119f 26
+  s_f4f7404bd6a9a7::t_0d0a6ef8cc748d 12-14
+  s_f4f7404bd6a9a7::t_1538cf7a923e38 39-50
+  s_f4f7404bd6a9a7::t_5a027b98ed7eec 51
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Html/ServiceCollectionExtensions.cs
+  s_f4f7404bd6a9a7::t_1fcf8007f3119f 1-10
+document-processing-platform/Directory.Packages.props
+  s_f4f7404bd6a9a7::t_e30a173eadcdf5 9,29
+document-processing-platform/DocumentProcessing.sln
+  s_f4f7404bd6a9a7::t_4074d30bf06dd0 36-37,113,115,117,119,168
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Html/DocumentProcessing.Converters.Html.csproj
+  s_f4f7404bd6a9a7::t_079beb894269e7 1-22
+document-processing-platform/src/Converters/DocumentProcessing.Converters.Html/buildTransitive/DocumentProcessing.Converters.Html.targets
+  s_f4f7404bd6a9a7::t_5eaa8f4572a239 1-7
+document-processing-platform/src/DocumentProcessing.Api/DocumentProcessing.Api.csproj
+  s_f4f7404bd6a9a7::t_9eac0c89a026ab 14
+document-processing-platform/src/DocumentProcessing.Api/Program.cs
+  s_f4f7404bd6a9a7::t_cb3d368df3388f 8,37
+document-processing-platform/src/DocumentProcessing.Worker/DocumentProcessing.Worker.csproj
+  s_f4f7404bd6a9a7::t_956c9b470b8a73 15
+document-processing-platform/src/DocumentProcessing.Worker/Program.cs
+  s_f4f7404bd6a9a7::t_e37f0966ee5d82 4,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f2378b3624e43e119be42c6a573fb3e5e00adb1",
+  "prompts": {},
+  "sessions": {
+    "s_f4f7404bd6a9a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad5a-9a6d-7db1-98c2-de65e89131a2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "seozdemir <seozdemir@N307488>"
+    }
+  }
+}
