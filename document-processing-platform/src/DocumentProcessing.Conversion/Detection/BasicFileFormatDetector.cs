@@ -33,6 +33,13 @@ public sealed class BasicFileFormatDetector : IFileFormatDetector
             FileFormat? declared = FileFormat.ConvertibleFormats.Values.FirstOrDefault(f =>
                 string.Equals(f.DefaultExtension, Path.GetExtension(declaredFileName), StringComparison.OrdinalIgnoreCase));
             if (declared is null) return FileFormat.Unknown;
+            if (declared == FileFormat.Html)
+            {
+                string prefix = System.Text.Encoding.UTF8.GetString(header, 0, read).TrimStart('\uFEFF', ' ', '\r', '\n', '\t');
+                return System.Text.RegularExpressions.Regex.IsMatch(prefix, @"^<(?:!doctype\s+html|html|body|div|p|h[1-6]|table|section|article|style|span)(?=[\s>])",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant)
+                    ? declared : FileFormat.Unknown;
+            }
             if (FileFormat.ImageFormats.Values.Contains(declared))
             {
                 bool imageMatches = declared.Name switch

@@ -5,6 +5,7 @@ using DocumentProcessing.Conversion.DependencyInjection;
 using DocumentProcessing.Converters.Image.DependencyInjection;
 using DocumentProcessing.Converters.Office.DependencyInjection;
 using DocumentProcessing.Converters.Text.DependencyInjection;
+using DocumentProcessing.Converters.Html.DependencyInjection;
 using DocumentProcessing.Storage.DependencyInjection;
 using Microsoft.AspNetCore.Http.Features;
 
@@ -33,6 +34,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
+builder.Services.AddHtmlConversion();
 builder.Services.AddImageConversion(builder.Configuration);
 builder.Services.AddDocumentConversion(builder.Configuration);
 builder.Services.AddSingleton<DocumentConversionService>();

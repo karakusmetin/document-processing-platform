@@ -48,3 +48,20 @@ STBEbys.DocumentProcessingWorker net48 Windows hizmeti paketleri doğrudan çağ
 Windows üzerinde kısa bir çalışma dizini seçin, örneğin C:\DocProc\Work. Profil klasörleri de toplam yol uzunluğuna dahildir. NuGet önbelleği ve build/publish çıktısının da yeterince kısa yolda olması gerekir.
 
 Kalıcı LibreOffice modu Windows bundle’ını kullanır. Windows runtime paketi Windows x64 içindir. Linux tüketimi platforma uygun runtime ve mevcut ayrı süreç moduyla ayrıca doğrulanır. Office, Text ve PDF geçişi çalışan motorlardır. Image projesi mevcut taslak durumundadır. İmzalı paketler, OCR, TIFF, küçük resim ve EdiTT özel belge üretimi ayrı iş akışlarıdır.
+
+## HTML → PDF (Windows x64)
+
+`DocumentProcessing.Converters.Html` paketini ekleyin. `DocumentProcessing.Converters.Html.DependencyInjection`
+ad alanından `services.AddHtmlConversion()` çağrısını yapın. Otomatik algılama için Core ve
+Conversion paketlerinin en az 0.1.0-preview.8 sürümünü kullanın. UTF-8 içeriği
+`DocumentType.Html` veya .html dosyası olarak gönderin. CSS'i belgeye, görselleri data URL
+olarak içeriğe ekleyin. JavaScript ve harici kaynaklar kapalıdır.
+
+Windows x64 üzerinde `pwsh ./tools/pack-converters.ps1` ilk paketlemede tarayıcıyı
+`tools/chromium/runtime` dizinine indirir. Bu dizin Git'e eklenmez. Kaynak koddan
+yayın almadan önce `pwsh ./tools/chromium/bootstrap-chromium.ps1` çalıştırın.
+Playwright güncellendiğinde projedeki ve paketleme betiğindeki tarayıcı revizyonunu da güncelleyin.
+
+HTML paketi Chromium ve lisans dosyasını içerir. NuGet, Microsoft.Playwright ve platform
+bağımlılıklarını yükler. Müşteriye `.playwright` ve `runtimes/chromium/win-x64` dahil
+yayın dizininin tamamını dağıtın. Ayrı tarayıcı kurulumu gerekmez.
