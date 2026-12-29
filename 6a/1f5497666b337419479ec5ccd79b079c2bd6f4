@@ -1,0 +1,19 @@
+document-processing-platform/tools/pack-converters.ps1
+  s_f4f7404bd6a9a7::t_f518321104e250 3,28-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a1f5497666b337419479ec5ccd79b079c2bd6f4",
+  "prompts": {},
+  "sessions": {
+    "s_f4f7404bd6a9a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ad5a-9a6d-7db1-98c2-de65e89131a2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "seozdemir <seozdemir@N307488>"
+    }
+  }
+}
