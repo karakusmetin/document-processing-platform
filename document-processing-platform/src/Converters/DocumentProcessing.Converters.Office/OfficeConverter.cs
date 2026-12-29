@@ -21,7 +21,7 @@ namespace DocumentProcessing.Converters.Office
 
         private readonly LibreOfficeOptions _options;
         private readonly IExternalProcessRunner _processRunner;
-        private readonly LibreOfficeSession? _session;
+        private readonly LibreOfficeSessionPool? _pool;
 
         public OfficeConverter(IOptions<LibreOfficeOptions> options, IExternalProcessRunner processRunner)
             : this(options, processRunner, null)
@@ -29,11 +29,11 @@ namespace DocumentProcessing.Converters.Office
         }
 
         internal OfficeConverter(
-            IOptions<LibreOfficeOptions> options, IExternalProcessRunner processRunner, LibreOfficeSession? session)
+            IOptions<LibreOfficeOptions> options, IExternalProcessRunner processRunner, LibreOfficeSessionPool? session)
         {
             _options = options.Value;
             _processRunner = processRunner;
-            _session = _options.UsePersistentProcess ? session : null;
+            _pool = _options.UsePersistentProcess ? session : null;
         }
 
         public override string Name => "Office Converter";
@@ -65,7 +65,7 @@ namespace DocumentProcessing.Converters.Office
 #endif
                 string outputFile = Path.Combine(outputDir, "document.pdf");
 
-                if (_session is null)
+                if (_pool is null)
                 {
                     (string sofficePath, string profileTemplatePath) = ResolveRuntime(_options);
                     string profileDir = Path.Combine(workDir, "profile");
@@ -74,7 +74,7 @@ namespace DocumentProcessing.Converters.Office
                 }
                 else
                 {
-                    await _session.ConvertAsync(inputFile, outputFile, GetExportFilter(request.SourceType), cancellationToken);
+                    await _pool.ConvertAsync(inputFile, outputFile, GetExportFilter(request.SourceType), cancellationToken);
                 }
                 return await ReadAndValidateOutputAsync(outputFile, cancellationToken);
             }

@@ -20,6 +20,9 @@ internal sealed class LibreOfficeSession(IOptions<LibreOfficeOptions> options) :
     private string? _sessionDirectory;
     private bool _disposed;
 
+    // Only inspected for an idle slot while its pool holds the slot lock.
+    internal bool IsRunning => _office is { HasExited: false } && _bridge is { HasExited: false };
+
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         if (!_options.UsePersistentProcess)

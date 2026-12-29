@@ -26,15 +26,19 @@ public static class ServiceCollectionExtensions
             .Validate(o => o.TimeoutSeconds > 0, "TimeoutSeconds must be positive")
             .Validate(o => !o.UsePersistentProcess || IsWindows(), "Persistent LibreOffice mode requires the Windows bundle")
             .Validate(o => !o.UsePersistentProcess || o.StartupTimeoutSeconds > 0, "StartupTimeoutSeconds must be positive")
+            .Validate(o => o.MinSessions >= 1 && o.MinSessions <= o.MaxSessions && o.MaxSessions <= 4,
+                "LibreOffice requires 1 <= MinSessions <= MaxSessions <= 4")
+            .Validate(o => o.IdleTimeoutMinutes > 0, "IdleTimeoutMinutes must be positive")
             .ValidateOnStart();
 
         services.AddProcessExecution();
-        services.AddSingleton<LibreOfficeSession>();
-        services.AddHostedService(sp => sp.GetRequiredService<LibreOfficeSession>());
+        services.AddSingleton<LibreOfficeSessionPool>();
+        services.AddSingleton<IOfficeSessionCapacity>(sp => sp.GetRequiredService<LibreOfficeSessionPool>());
+        services.AddHostedService(sp => sp.GetRequiredService<LibreOfficeSessionPool>());
         services.AddSingleton<IConverterProvider>(sp => new OfficeConverter(
             sp.GetRequiredService<IOptions<LibreOfficeOptions>>(),
             sp.GetRequiredService<IExternalProcessRunner>(),
-            sp.GetRequiredService<LibreOfficeSession>()));
+            sp.GetRequiredService<LibreOfficeSessionPool>()));
         return services;
     }
 
