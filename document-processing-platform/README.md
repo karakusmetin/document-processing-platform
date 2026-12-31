@@ -1,8 +1,18 @@
 # Document Processing Platform
 
-RabbitMQ veya kayıt yoklamasıyla çalışan, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
+Document Processing Platform, EdiTT Converter servislerinin de kullandığı ortak belge çevrim motorudur. Desteklenen dosyaları PDF’ye çevirir ve çıktıyı doğrular. Uygulamalar motoru NuGet, HTTP veya arka plan iş akışları üzerinden kullanabilir.
 
-## İlk hedef
+## Başlangıç noktaları
+
+- [Confluence için uygulama tanıtımı](docs/CONFLUENCE.md) ve [Bitbucket CI kurulumu](docs/Development/BitbucketCI.md)
+- [Kaynak koddan NuGet üretimi](NUGET-PAKETLEME.txt) ve [tüketici kurulumu](docs/NUGET.md)
+- [Geliştirici rehberi](docs/Development/README.md) ve [ajan talimatları](AGENTS.md)
+- [Mimari](docs/Development/Mimari.md), [motorlar](docs/Development/Motorlar.md) ve [yeni motor ekleme](docs/Development/MotorEkleme.md)
+- [Geliştirme planı](docs/Development/Plan.md) ve [belge güncelleme tablosu](docs/Development/Bakim.md)
+
+Komutları DocumentProcessing.sln yanında çalıştırın. API üzerinden tek dosya denemek için [HTTP örneğini](docs/Development/Girisler.md) kullanın. Aşağıdaki Docker adımları RabbitMQ akışını hazırlar.
+
+## RabbitMQ akışı
 
 `ConversionRequested` mesajını RabbitMQ üzerinden alan Windows Worker Service'in kaynak dosyayı çözmesi, dönüşümü gerçekleştirmesi, çıktıyı doğrulaması ve `ConversionCompleted` veya `ConversionFailed` olayı yayınlaması.
 
@@ -15,8 +25,8 @@ RabbitMQ veya kayıt yoklamasıyla çalışan, genişletilebilir belge dönüşt
 ## Başlangıç
 
 ```powershell
-Copy-Item .env.example .env
-docker compose -f deploy/docker-compose.yml up -d
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+docker compose --env-file .env -f deploy/docker-compose.yml up -d
 dotnet restore
 dotnet build -c Release
 dotnet test -c Release
@@ -58,7 +68,7 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 ## Solution yapısı
 
-- `src` üretim projeleri. `Api` web yüklemelerini HTTP üzerinden orchestrator'a bağlar. `Converters` Office, Text ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
+- `src` üretim projeleri. `Api` web yüklemelerini HTTP üzerinden orchestrator'a bağlar. `Converters` Office, Text, Html ve Image motor projelerini, `RabbitMq` mesajlaşma altyapısını içerir. `Conversion` formatı tespit edip motoru seçer. `Core` ve `Contracts` arayüzleri ve modelleri taşır. `Storage` dosya erişimini, `Polling` tablodan iş alan döngüyü, `Worker` ise RabbitMQ ve yerel süreç modlarının çalıştırılmasını sağlar.
 - `tests` birim ve entegrasyon testleri. RabbitMQ entegrasyon testleri Docker kullanır.
 - `samples` elle deneme uygulamaları. Console tek dosyada motoru çağırır. Polling yerel klasörü işler. Publisher RabbitMQ’ya test isteği gönderir. NuGet örneği paketleri .NET Framework 4.8 ve .NET 10 üzerinden kullanır.
 
@@ -70,10 +80,6 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 
 [EdiTT pilotunda yayın ve yapılandırma](docs/EDITT_PILOT.md)
 
-## Branch yaklaşımı
+## Katkı süreci
 
-- `main`: her zaman derlenebilir
-- `develop`: ilk ay boyunca entegrasyon dalı
-- `feature/<issue>-<kisa-ad>`
-
-Her PR tek sorumluluk taşımalı, test içermeli ve ilgili issue'yu kapatmalıdır.
+[Dal seçimi](docs/Development/Branching.md), [commit biçimi](docs/Development/CommitConvention.md) ve [kabul listesi](docs/Development/DefinationOfDone.md) üzerinden ilerleyin.

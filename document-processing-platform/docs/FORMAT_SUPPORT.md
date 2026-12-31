@@ -14,7 +14,7 @@
 | p7s | Gömülü belgeyi çıkarıp uygun motora verme | Bu çalışma CMS sağlayıcısını ekler. Ayrık imzada asıl belge gerekir. Bu işlem imza güvenilirliği doğrulaması değildir. |
 | ods | Hesap tablosunun baskı görünümü | Mevcut Calc yoluna eklenebilecek en yakın format. MIME/container algılama, format kaydı ve baskı ayarı testleri gerekli; henüz açılmadı. |
 | xml | Kaynak metin veya şemaya özel rapor | Evrensel sayfa görünümü yok. Kaynak gösterimi ile iş belgesi şablonu farklı gereksinimlerdir. |
-| htm | HTML sayfa görünümü | Yerel/dış kaynak erişim politikası tamamlanmadan açılmamalı; mevcut sürüm reddeder. |
+| html | HTML sayfa görünümü | [Windows x64 HTML motoru](Development/Motorlar.md) UTF-8 ve gömülü kaynakları işler. .htm ayrı bir uzantıdır. |
 | msg | E-posta başlıkları, gövde ve ekler | Outlook gerektirmeyen MSGReader ile yapılabilir; HTML gövdeyi güvenli render etme ve ek politikası gerekir. |
 | zip, rar | Arşiv içindeki uygun belgeler | Doğrudan tek PDF görünümü yok. Sıra, manifest, birleştirme, parola ve açılmış boyut/derinlik/sayı limitleri tasarlanmalı. |
 | eyp | Üst yazı ve ekler | OPC ilişkileri ve EYP metadata'sıyla seçilir; ilk ZIP girdisini almak yeterli değildir. Şifreli paket ve imzalar ayrıca ele alınır. P7S dosyası tek başına EYP paketi sayılmaz. |
@@ -24,7 +24,7 @@
 | dwg | Teknik çizimin baskı görünümü | Ücretsiz managed adayların PDF export'u hâlâ eksik. Üretim doğruluğu vaat edilmeden örnek çizimlerle ayrı PoC gerekir. |
 | imz, db, udf | İçeriğe göre belirlenir | Uzantı tek başına yeterli değil. UDF, UYAP belgesi ise o formatın örneği ve kuralları gerekir; DB için veritabanı türü/tablolar/rapor seçimi gerekir. |
 
-Önerilen sonraki sıra: ODS; XML kaynak gösterimi; güvenli HTML; MSG; sınırlı ZIP/RAR; gerçek EYP. PST/harita/ses/DWG ve belirsiz uzantılar ayrı ihtiyaç ve örnek incelemesi gerektirir. Bu liste otomatik bir uygulama taahhüdü değildir.
+Önerilen sonraki sıra: ODS; XML kaynak gösterimi; MSG; sınırlı ZIP/RAR; gerçek EYP. PST/harita/ses/DWG ve belirsiz uzantılar ayrı ihtiyaç ve örnek incelemesi gerektirir. Bu liste otomatik bir uygulama taahhüdü değildir.
 
 ## Çift yön ve farklı hedefler
 
@@ -45,7 +45,7 @@ Yeni motor için gerekenler:
 
 Mevcut sistem çalışma anında feed tarayıp DLL indiren bir plugin loader değildir. Aynı paket ailesine eklenen kod için tüketici o paketin yeni sürümüne yükselir; ayrı motor paketi eklenirse yeni PackageReference gerekir. Mevcut motor paketlerinin hepsini yeniden indirmek zorunlu değildir; NuGet bağımlılıkları restore sırasında çözer. Ürün sürümü olarak birlikte yayımlanan managed paketlerin uyumlu sürümlerini dağıtmak ise operasyonu kolaylaştırır.
 
-Native bağımlılıklar paketin runtime varlıklarıyla taşınır. Sadece motor DLL'sini kopyalamak yeterli değildir. Ağ üzerinden çalışma anında kurulum yapılmaz. Güncel değişiklikler preview.7 ile paketlenir; tüketilmiş preview.6 üzerine yazılmaz.
+Native bağımlılıklar paketin runtime varlıklarıyla taşınır. Sadece motor DLL'sini kopyalamak yeterli değildir. Ağ üzerinden çalışma anında kurulum yapılmaz. [Paketleme](../NUGET-PAKETLEME.txt) proje sürümlerini korur.
 
 ## Hata sözleşmesi ve gerçek sınırlar
 

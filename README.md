@@ -1,22 +1,29 @@
 # Document Processing Platform
 
-DB bağımsız, RabbitMQ tabanlı, genişletilebilir belge dönüştürme ve gösterim kopyası üretme platformu.
+Document Processing Platform, EdiTT Converter servislerinin de kullandığı ortak belge çevrim motorudur. Dosyanın türünü belirler, uygun dönüştürücüyü çalıştırır ve PDF çıktısını doğrular. EdiTT bu çıktıyı belge önizlemesinde kullanır.
 
-## İlk hedef
+- [Çevrim motoru ve EdiTT entegrasyonu](document-processing-platform/docs/CONFLUENCE.md)
+- [NuGet paketlerini üretme ve sınama](document-processing-platform/NUGET-PAKETLEME.txt)
+- [Geliştirici rehberi](document-processing-platform/docs/Development/README.md)
+- [Bitbucket CI kurulumu](document-processing-platform/docs/Development/BitbucketCI.md)
+- [HTTP API ve web uygulaması](document-processing-platform/docs/Development/Girisler.md)
+
+## RabbitMQ üzerinden çalışma
 
 `ConversionRequested` mesajını RabbitMQ üzerinden alan Windows Worker Service'in kaynak dosyayı çözmesi, dönüşümü gerçekleştirmesi, çıktıyı doğrulaması ve `ConversionCompleted` veya `ConversionFailed` olayı yayınlaması.
 
 ## Gereksinimler
 
 - .NET SDK 10
-- Docker Desktop veya RabbitMQ 4.x
+- RabbitMQ akışı için Docker Desktop veya RabbitMQ 4.x
 - Windows üzerinde servis kurulumu için yönetici yetkisi
 
 ## Başlangıç
 
 ```powershell
-Copy-Item .env.example .env
-docker compose -f deploy/docker-compose.yml up -d
+Set-Location document-processing-platform
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+docker compose --env-file .env -f deploy/docker-compose.yml up -d
 dotnet restore
 dotnet build -c Release
 dotnet test -c Release
@@ -48,16 +55,16 @@ dotnet run --project samples/DocumentProcessing.Sample.Publisher -- "C:\Docs\sam
 - `Contracts`: Taşıma ve domain-bağımsız mesaj sözleşmeleri
 - `Core`: Use-case arayüzleri, sonuç modelleri ve hata kodları
 - `Conversion`: Orchestrator, format detector ve provider seçimi
-- `Messaging.RabbitMq`: RabbitMQ topolojisi, publisher ve consumer
+- `Queue.Messaging.RabbitMq`: RabbitMQ topolojisi, publisher ve consumer
 - `Storage`: Alias tabanlı güvenli file reference çözümleme ve artifact store
 - `Worker`: Windows Service host
 - `Client`: Uygulamalara verilecek sade istemci sözleşmesi
-- `Integration.Editt`: EDITT'e özel adapter; çekirdek bu projeye bağımlı değildir
+- [EdiTT pilotu](document-processing-platform/docs/EDITT_PILOT.md) ayrı EdiTT çözümündeki Worker üzerinden motor paketlerini kullanır.
 
 ## Branch yaklaşımı
 
 - `main`: her zaman derlenebilir
-- `develop`: ilk ay boyunca entegrasyon dalı
+- `develop`: entegrasyon dalı
 - `feature/<issue>-<kisa-ad>`
 
 Her PR tek sorumluluk taşımalı, test içermeli ve ilgili issue'yu kapatmalıdır.

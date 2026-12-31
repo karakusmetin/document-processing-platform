@@ -2,7 +2,7 @@
 
 ```powershell
 cd document-processing-platform
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 docker compose --env-file .env -f deploy/docker-compose.yml up -d
 New-Item -ItemType Directory -Force C:\DocumentProcessing\Incoming
 New-Item -ItemType Directory -Force C:\DocumentProcessing\Artifacts
