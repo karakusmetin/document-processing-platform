@@ -1,0 +1,22 @@
+document-processing-platform/tools/publish-confluence.ps1
+  s_09dda4e0636a43::t_ad85e112c3ddfa 1-59
+document-processing-platform/docs/CONFLUENCE.md
+  s_09dda4e0636a43::t_8d4cfcde346820 1,3,5,7,9,11,13,15,17,19-22,24,26,28-35,37,39,41,43,45,54,56,58,60,66
+  s_09dda4e0636a43::t_3496b61d73af92 2,4,6,8,10,12,14,16,18,23,25,27,36,38,40,42,44,46-53,55,57,59,61-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5dd3504cc8faa5461417068c48ec02962cb07075",
+  "prompts": {},
+  "sessions": {
+    "s_09dda4e0636a43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb08-725d-7811-b33a-c0175b1d2c49",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "mekarakus <mekarakus@N406264>"
+    }
+  }
+}
