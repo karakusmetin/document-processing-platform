@@ -7,13 +7,16 @@
     <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DocumentProcessing.Conversion" Version="0.1.0-preview.7" />
-    <PackageReference Include="DocumentProcessing.Storage" Version="0.1.0-preview.7" />
-    <PackageReference Include="DocumentProcessing.Converters.Office" Version="0.1.0-preview.7" />
-    <PackageReference Include="DocumentProcessing.Converters.Text" Version="0.1.0-preview.7" />
-    <PackageReference Include="DocumentProcessing.Converters.Image" Version="0.1.0-preview.7" />
+    <PackageReference Include="DocumentProcessing.Conversion" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Storage" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Converters.Office" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Converters.Text" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Converters.Image" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Converters.Html" Version="0.1.0-preview.10" />
+    <PackageReference Include="DocumentProcessing.Client" Version="0.1.0-preview.7" />
+    <PackageReference Include="DocumentProcessing.Polling" Version="0.1.0-preview.10" />
     <PackageReference Include="DocumentProcessing.Runtime.LibreOffice.WinX64" Version="0.1.0-preview.2" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />

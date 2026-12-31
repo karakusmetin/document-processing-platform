@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
-    <Version>0.1.0-preview.8</Version>
+    <Version>0.1.0-preview.10</Version>
     <Description>HTML to PDF converter with bundled Windows x64 Chromium headless shell.</Description>
     <ShellRoot>$(MSBuildThisFileDirectory)../../../tools/chromium/runtime/chromium_headless_shell-1260/chrome-headless-shell-win64</ShellRoot>
   </PropertyGroup>
