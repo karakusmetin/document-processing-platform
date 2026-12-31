@@ -1,0 +1,61 @@
+document-processing-platform/docs/Development/IsTeslimi.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-22
+document-processing-platform/docs/Development/Dogrulama.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-36
+document-processing-platform/docs/Development/Bakim.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-7,9-12,14-21
+  s_09dda4e0636a43::t_7cc2edfbf327ff 8
+  s_09dda4e0636a43::t_eb0993b915670d 13
+README.md
+  s_09dda4e0636a43::t_759f3efa4099ff 3,5-11,18,24-26,58,62,67
+document-processing-platform/docs/Development/Girisler.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-40
+document-processing-platform/docs/FORMAT_SUPPORT.md
+  s_09dda4e0636a43::t_46a7857cdca8c0 17,27,48
+document-processing-platform/AGENTS.md
+  s_09dda4e0636a43::t_66e6745fbba5c5 1-12
+document-processing-platform/docs/Development/Mimari.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-26
+document-processing-platform/docs/Development/README.md
+  s_09dda4e0636a43::t_eb0993b915670d 15
+  s_09dda4e0636a43::t_8d4cfcde346820 3
+  s_09dda4e0636a43::t_24fe0b77092a94 1-2,4-13,16-33
+  s_09dda4e0636a43::t_7cc2edfbf327ff 14
+document-processing-platform/README.md
+  s_09dda4e0636a43::t_eb0993b915670d 7
+  s_09dda4e0636a43::t_8d4cfcde346820 3
+  s_09dda4e0636a43::t_46a7857cdca8c0 5,8-15,28-29,71,83,85
+  s_09dda4e0636a43::t_445f8e804c6530 6
+document-processing-platform/docs/Development/DefinationOfDone.md
+  s_09dda4e0636a43::t_46a7857cdca8c0 1,3,5-11,13,15-17,19
+document-processing-platform/docs/Development/Motorlar.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-30
+document-processing-platform/docs/Development/MotorEkleme.md
+  s_09dda4e0636a43::t_24fe0b77092a94 1-30
+document-processing-platform/docs/FIRST_RUN.md
+  s_09dda4e0636a43::t_46a7857cdca8c0 5
+document-processing-platform/docs/Development/CommitConvention.md
+  s_09dda4e0636a43::t_46a7857cdca8c0 1,3,5-12,14,16,18,20-31
+document-processing-platform/docs/Development/Plan.md
+  s_09dda4e0636a43::t_7cc2edfbf327ff 5
+  s_09dda4e0636a43::t_eb0993b915670d 7
+  s_09dda4e0636a43::t_24fe0b77092a94 1-4,6,8-21
+document-processing-platform/docs/Development/Branching.md
+  s_09dda4e0636a43::t_46a7857cdca8c0 1,3,5-9,11,13,15-23,25,27,29-32,34,36,38-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cfdfe3433a34fbdbf18df9f4db626669c8247df9",
+  "prompts": {},
+  "sessions": {
+    "s_09dda4e0636a43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb08-725d-7811-b33a-c0175b1d2c49",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "mekarakus <mekarakus@N406264>"
+    }
+  }
+}
