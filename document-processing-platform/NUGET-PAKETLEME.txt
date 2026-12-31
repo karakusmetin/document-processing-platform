@@ -1,0 +1,117 @@
+KAYNAKTAN NUGET PAKETİ ÜRETME
+Windows x64 | PowerShell 7 | .NET 10 SDK | Yerel çıktı
+
+1. Konumu ve araçları kontrol edin
+
+Git kökünden başlayın. Zaten DocumentProcessing.sln yanındaysanız ilk satırı atlayın.
+
+    Set-Location .\document-processing-platform
+    dotnet --version
+    dotnet nuget list source
+    git status --short --branch
+
+global.json 10.0.100 tabanlı kararlı SDK'yı latestFeature ile seçer.
+Paket kaynaklarına erişim gerekir. İlk çalıştırmada Playwright, Chromium
+headless shell indirir. Office runtime üretimi için ayrıca 4. adıma bakın.
+
+2. Tüm dönüşüm paketlerini üretin
+
+    $out = Join-Path $PWD ("artifacts\packages-" + (Get-Date -Format yyyyMMdd-HHmmss))
+    pwsh -NoProfile -File .\tools\pack-converters.ps1 -OutputDirectory $out
+    if ($LASTEXITCODE -ne 0) { throw "Paketleme yarıda kaldı. Bu klasörü dağıtmayın." }
+    $packages = @(Get-ChildItem -LiteralPath $out -Filter *.nupkg)
+    $packages | Select-Object Name,Length
+    if ($packages.Count -ne 11) { throw "Paket listesini tools/pack-converters.ps1 ile karşılaştırın." }
+
+Çıktı yolu verilmezse artifacts\packages kullanılır. Her çalıştırmada
+temiz klasör seçmek önceki paketlerin eksik bir üretimi gizlemesini önler.
+Betik Release derler. Beklenen DocumentProcessing.* paketleri şunlardır.
+
+    Contracts, Core, Infrastructure.ProcessExecution, Conversion,
+    Storage, Client, Polling, Converters.Office, Converters.Text,
+    Converters.Html, Converters.Image
+
+API, Worker, RabbitMQ projeleri ve LibreOffice dağıtımı bu listede yoktur.
+-Version vermeden çalıştırın. Her csproj kendi Version değerini kullanır.
+Yalnızca birlikte sürümlenecek bir yayın için -Version parametresiyle
+yeni ve ortak bir sürüm verin. Yayımlanmış sürümün üzerine yazmayın.
+Betik HTML arşivinde targets, exe, lisans ve icudtl.dat girdilerini denetler.
+Sonunda "NuGet feed created at" satırını ve dosya listesini kontrol edin.
+
+3. Tek projeyi denemek için
+
+    dotnet pack .\src\DocumentProcessing.Core -c Release -o .\artifacts\single -m:1
+
+Bu komut yalnızca Core paketini üretir. Bağımlı paketleri de tüketici
+kaynağında bulundurun. HTML için önce tools\chromium\bootstrap-chromium.ps1
+çalıştırın. Tüm set için 2. adım bu hazırlığı kendisi yapar.
+
+4. Office kullanılacaksa
+
+Uyumlu DocumentProcessing.Runtime.LibreOffice.WinX64 paketiniz varsa onu
+kullanın. Yeniden üretmek için tools\libreoffice\README.md'deki hazırlığı
+tamamlayın. Aşağıdaki örnek yolu kendi dağıtım kökünüzle değiştirin.
+
+    $runtime = 'C:\Paketler\LibreOffice\win-x64'
+    .\tools\pack-libreoffice-runtime.ps1 -RuntimeSource $runtime -OutputDirectory $out
+
+Kök altında program\soffice.exe, soffice.com ve python.exe (üçü de program
+altında), share\fonts, profile-template.zip, LICENSE.html, license.txt ve
+NOTICE bulunmalı. Betik arşivde dosya sayısını, yolları, boyutları ve
+buildTransitive hedefini kontrol eder. "Verified" satırını arayın.
+Varsayılan sürüm 0.1.0-preview.2. Dağıtım değiştiyse yeni -Version verin.
+
+5. Temiz tüketiciyle kontrol edin
+
+$out altında 11 yönetilen paket ve bir LibreOffice runtime nupkg dosyası
+bulunmalı. Uyumlu runtime zaten varsa o nupkg dosyasını da buraya kopyalayın.
+Sembol dosyaları (.snupkg) sayılmaz. Örnek projenin PackageReference
+sürümleri ile klasördeki sürümler aynı olmalı.
+
+    pwsh -NoProfile -File .\tools\test-nuget-consumer.ps1 -PackageDirectory $out
+    if ($LASTEXITCODE -ne 0) { throw "Temiz tüketici testi geçmedi." }
+
+Betik %LOCALAPPDATA% altında ayrı bir proje ve boş paket klasörü açar.
+Yerel arşivlerin SHA-256 değerlerini karşılaştırır. NuGet.org erişimi,
+Windows x64, .NET Framework 4.8 ve birkaç GB boş disk alanı gerekir.
+İlk restore ve iki hedefe LibreOffice kopyalanması zaman alabilir.
+
+Beklenen son iki başarı bildirimi
+    net10.0 passed: 5 PDFs
+    net48 passed: 5 PDFs
+
+TXT, CSV, RTF, HTML ve PNG için üretilen PDF dosyalarını ilk satırda
+bildirilen dizinde inceleyin. Test ayrıntıları docs/Development/PaketDogrulama.md
+içinde. Client ve Polling bu kontrolde yalnızca paket olarak doğrulanır.
+
+6. Hata durumunda
+
+İlk başarısız projenin çıktısını inceleyin. Playwright driver build failed
+görürseniz indirmeden önceki derlemeyi ayrı sınayın.
+
+    dotnet build .\src\Converters\DocumentProcessing.Converters.Html -c Release -f net10.0 -m:1 -v:normal
+
+Chromium download failed için ağ erişimini ve kurum proxy ayarlarını,
+NU1101/NU1102 için paket adı, sürümü ve etkin kaynakları kontrol edin.
+Eksik arşiv girdisinde HTML csproj ile betiğin beklediği revizyonu eşleştirin.
+Sorunu giderince yeni klasörde 2. adımı tekrarlayın. Destek için SDK,
+commit, proje adı ve ilk hata kodunu paylaşın. Kimlik bilgilerini çıkartın.
+
+Bu işlemler paket yayımlamaz. Dağıtım için yalnızca doğrulanmış nupkg
+dosyalarını seçin. Geçici proje, cache, runtime ve günlükleri Git'e eklemeyin.
+
+NU1903 görülürse dağıtımı durdurun. Geçişli sürümleri kontrol edin.
+    dotnet nuget why src/DocumentProcessing.Conversion/DocumentProcessing.Conversion.csproj System.Text.Json --framework netstandard2.0
+Bağımlılık düzeltmesinden sonra denetimi açık tutarak yeniden üretin.
+İlk inceleme ve kabul ölçütleri docs/Development/Bagimliliklar.md içindedir.
+
+7. Bitbucket üzerinden otomatik doğrulama
+
+Windows x64 ajanında DPP_RUNTIME_PACKAGE ve DPP_RUNTIME_SHA256 tanımlanır.
+Çözüm dizininden çalıştırın.
+
+    pwsh -NoProfile -NonInteractive -File tools/ci-verify-nuget.ps1
+
+Jenkins ve Bamboo yapılandırması için docs/Development/BitbucketCI.md
+dosyasını izleyin. Başarılı işin çıktısı artifacts/ci altında tutulur.
+Bu işlem NuGet sunucusuna paket göndermez.

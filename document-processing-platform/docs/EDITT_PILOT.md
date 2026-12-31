@@ -4,10 +4,10 @@ EdiTT solution içindeki STBEbys.DocumentProcessingWorker projesi .NET Framework
 
 ## Paketler
 
-YeniConverter kökünde iki paketleme betiğini çalıştırın.
+DocumentProcessing.sln dizininde paketleri üretin. İkinci komut yalnızca hazır LibreOffice paketi bulunmadığında gerekir. [Paket üretim ve doğrulama adımları](../NUGET-PAKETLEME.txt).
 
 ```powershell
-.\tools\pack-converters.ps1 -Version 0.1.0-preview.2
+.\tools\pack-converters.ps1
 .\tools\pack-libreoffice-runtime.ps1 -RuntimeSource C:\Paketler\LibreOffice\win-x64 -Version 0.1.0-preview.2
 ```
 

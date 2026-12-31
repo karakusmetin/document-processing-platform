@@ -4,10 +4,10 @@ Dönüşüm kütüphaneleri aynı kaynaktan netstandard2.0 ve net10.0 hedefleriy
 
 ## Paket üretimi
 
-Güncel yönetilen paket sürümü **0.1.0-preview.7**'dir. `Converters.Image` JPEG/JPG, PNG, BMP, GIF ve çok sayfalı TIFF/TIF dönüşümünü sağlar. P7S içeriği `Conversion` paketindeki CMS sağlayıcısında açılır; ayrık imzada asıl belge gerekir. Görsel motoru için ayrı sunucu uygulaması kurulmaz; codec bağımlılıkları NuGet/publish ile taşınır. `AddImageConversion(configuration)` motoru, `AddDocumentConversion(configuration)` orchestrator ve CMS ayarlarını kaydeder. [Görsel kapsamı](IMAGE_CONVERSION.md), [CMS davranışı](CMS_CONVERSION.md), [paket ve hedef sözleşmesi](FORMAT_SUPPORT.md).
+[Adım adım paketleme ve kontrol](../NUGET-PAKETLEME.txt) için proje sürümlerini koruyun. Her paketin sürümünü kendi csproj dosyasından okuyun. `Converters.Image` JPEG/JPG, PNG, BMP, GIF ve çok sayfalı TIFF/TIF dönüşümünü sağlar. P7S içeriği `Conversion` paketindeki CMS sağlayıcısında açılır; ayrık imzada asıl belge gerekir. Görsel motoru için ayrı sunucu uygulaması kurulmaz; codec bağımlılıkları NuGet/publish ile taşınır. `AddImageConversion(configuration)` motoru, `AddDocumentConversion(configuration)` orchestrator ve CMS ayarlarını kaydeder. [Görsel kapsamı](IMAGE_CONVERSION.md), [CMS davranışı](CMS_CONVERSION.md), [paket ve hedef sözleşmesi](FORMAT_SUPPORT.md).
 
 ```powershell
-.\tools\pack-converters.ps1 -Version 0.1.0-preview.7
+.\tools\pack-converters.ps1
 .\tools\pack-libreoffice-runtime.ps1 -RuntimeSource C:\Paketler\LibreOffice\win-x64 -Version 0.1.0-preview.2
 ```
 
@@ -17,7 +17,7 @@ RuntimeSource, tools/libreoffice akışıyla önceden hazırlanmış tam Windows
 
 DOCX yüzen tablo düzeltmesi `LibreOffice:UsePersistentProcess=true` olan UNO yolunda uygulanır. EdiTT Worker ve NuGet örneği bunu zaten açar. Ayrı CLI dönüşüm yolu bu düzeltmeyi uygulamaz. Netstandard2.0 ve net10.0 Office DLL'leri aynı bridge düzeltmesini içerir. Genel ölçeklendirme veya font değiştirme yapılmaz.
 
-İçeriği doğrulanmış DOCX/XLSX/PPTX dosyaları eski .doc/.xls/.ppt uzantısıyla kaydedilmişse aynı belge ailesi içinde doğru motor türüne yönlendirilir. İçerik uyuşmazlıkları, genel ZIP ve makrolu formatlar bu değişiklikle serbest bırakılmaz. HTML, imzalı paket ve OCR desteği yoktur; TIFF/TIF desteği preview.6 ile Image motoruna eklenmiştir.
+İçeriği doğrulanmış DOCX/XLSX/PPTX dosyaları eski .doc/.xls/.ppt uzantısıyla kaydedilmişse aynı belge ailesi içinde doğru motor türüne yönlendirilir. İçerik uyuşmazlıkları, genel ZIP ve makrolu formatlar bu değişiklikle serbest bırakılmaz. HTML ve gömülü CMS içeriği desteklenir. OCR kapsam dışıdır; TIFF/TIF desteği preview.6 ile Image motoruna eklenmiştir.
 
 ## Başka projede tüketim
 
@@ -25,9 +25,19 @@ artifacts/packages içindeki nupkg dosyalarını ortak klasöre veya özel NuGet
 
 Runtime paketi buildTransitive targets üzerinden executable build ve publish dizinine tam runtimes/libreoffice/win-x64 ağacını kopyalar. Profil, Python/UNO, fontlar ve lisans dosyaları aynı dağıtımda taşınır. Runtime dosyaları uygulamanın kurulum paketine dahildir. Hizmet çalışırken NuGet kaynağına erişmez. İlk restore, 478 MiB boyutundaki runtime paketini bir kez önbelleğe açar.
 
+## Temiz tüketici testi
+
+Windows x64 üzerinde 11 yönetilen paket ile LibreOffice runtime paketini aynı boş klasörde toplayın. PowerShell 7 ile çözüm dizininden çalıştırın.
+
+```powershell
+pwsh -NoProfile -File tools/test-nuget-consumer.ps1 -PackageDirectory artifacts/packages
+```
+
+Betik geçici bir dizinde bağımsız proje ve boş paket önbelleği oluşturur. NuGet.org erişimi gerekir. Yerel paketlerin SHA-256 değerlerini karşılaştırır. net10.0 ve net48 için TXT, CSV, RTF, HTML ve PNG dosyalarını dönüştürür. İki hedef için de beş PDF beklenir. Çıktı yolu ilk satırda yazılır. Test verileri inceleme için korunur. Ayrıntılar [paket doğrulama rehberindedir](Development/PaketDogrulama.md).
+
 ## Paket tüketim örneği
 
-samples/DocumentProcessing.Sample.NuGet yalnızca PackageReference kullanır. Bu örnek paketlerin üretilmesinden sonra derlenir.
+samples/DocumentProcessing.Sample.NuGet yalnızca PackageReference kullanır. NuGet.Config artifacts/packages dizinine bakar. Örnek Office, Text, Image ve Html motorlarını kaydeder. Paket sürümü değiştiğinde örneğin PackageReference değerlerini güncelleyin. Client ve Polling derleme kapsamındadır. Kuyruk veya veri tabanı çalıştırılmaz.
 
 ```powershell
 dotnet restore samples/DocumentProcessing.Sample.NuGet/DocumentProcessing.Sample.NuGet.csproj --configfile samples/DocumentProcessing.Sample.NuGet/NuGet.Config
@@ -37,7 +47,7 @@ dotnet build samples/DocumentProcessing.Sample.NuGet -c Release -f net48 --no-re
 
 Örnek Windows üzerinde paketle gelen runtime yolunu varsayılan olarak kullanır. Üçüncü argüman alternatif runtime dizini için kullanılabilir. Modern .NET tüketimi aynı projedeki net10.0 hedefiyle yapılır.
 
-AddOfficeConversion ve AddTextConversion motorları, AddDocumentConversion orchestrator ve IPdfMetadataReader servisini kaydeder. AddFileStorage veya uygulamanın IDocumentSource ve IArtifactStore uygulamaları kaynak ve çıktıyı yönetir. Uygulama başlangıcında host bir kez başlatılır. İşler IConversionOrchestrator.ExecuteAsync üzerinden çalışır. PDF sayfa bilgileri IPdfMetadataReader.ReadPages ile okunur. Uygulama kapanırken host durdurulur.
+AddOfficeConversion, AddTextConversion, AddImageConversion ve AddHtmlConversion motorları, AddDocumentConversion orchestrator ve IPdfMetadataReader servisini kaydeder. AddFileStorage veya uygulamanın IDocumentSource ve IArtifactStore uygulamaları kaynak ve çıktıyı yönetir. Uygulama başlangıcında host bir kez başlatılır. İşler IConversionOrchestrator.ExecuteAsync üzerinden çalışır. PDF sayfa bilgileri IPdfMetadataReader.ReadPages ile okunur. Uygulama kapanırken host durdurulur.
 
 ## EdiTT kullanımı
 

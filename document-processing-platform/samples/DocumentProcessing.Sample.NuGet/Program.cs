@@ -1,3 +1,4 @@
+using DocumentProcessing.Converters.Html.DependencyInjection;
 using DocumentProcessing.Storage.DependencyInjection;
 using DocumentProcessing.Conversion.DependencyInjection;
 using DocumentProcessing.Converters.Office.DependencyInjection;
@@ -36,6 +37,7 @@ builder.Services.AddFileStorage(builder.Configuration);
 builder.Services.AddOfficeConversion(builder.Configuration);
 builder.Services.AddTextConversion(builder.Configuration);
 builder.Services.AddImageConversion(builder.Configuration);
+builder.Services.AddHtmlConversion();
 builder.Services.AddDocumentConversion(builder.Configuration);
 
 using IHost host = builder.Build();
