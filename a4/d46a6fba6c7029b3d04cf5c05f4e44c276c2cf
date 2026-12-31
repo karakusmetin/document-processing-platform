@@ -1,0 +1,42 @@
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/NuGet.Config
+  s_09dda4e0636a43::t_7e61ef943ebd33 8-15
+document-processing-platform/docs/NUGET.md
+  s_09dda4e0636a43::t_3e3c9f571a1edc 28-37,40,50
+  s_09dda4e0636a43::t_46a7857cdca8c0 7,10,20
+document-processing-platform/docs/Development/PaketDogrulama.md
+  s_09dda4e0636a43::t_7ef9abe01c5e0a 7,37
+  s_09dda4e0636a43::t_0c9507731069b7 1-6,8-17,19-36,39-42
+  s_09dda4e0636a43::t_54b28c0bf1c970 18,38
+document-processing-platform/docs/EDITT_PILOT.md
+  s_09dda4e0636a43::t_8d4cfcde346820 7,10
+document-processing-platform/samples/DocumentProcessing.Sample.NuGet/Program.cs
+  s_09dda4e0636a43::t_57cbe258297833 1,40
+document-processing-platform/docs/Development/Bagimliliklar.md
+  s_09dda4e0636a43::t_0c9507731069b7 1-25
+document-processing-platform/tools/test-nuget-consumer.ps1
+  s_09dda4e0636a43::t_4bfc0aa5194010 2-5,14-26,28-34,37-46,48-68,70,72
+  s_09dda4e0636a43::t_d5da8be5517fdb 1,6-11,13,27,35-36,47,69,71
+  s_09dda4e0636a43::t_de52a7f8b9de15 12
+document-processing-platform/NUGET-PAKETLEME.txt
+  s_09dda4e0636a43::t_eb0993b915670d 107-117
+  s_09dda4e0636a43::t_7ef9abe01c5e0a 74
+  s_09dda4e0636a43::t_7cc2edfbf327ff 66-69,71-73,75-86,101,106
+  s_09dda4e0636a43::t_46a7857cdca8c0 102-105
+  s_09dda4e0636a43::t_66e6745fbba5c5 1-65,70,87-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4d46a6fba6c7029b3d04cf5c05f4e44c276c2cf",
+  "prompts": {},
+  "sessions": {
+    "s_09dda4e0636a43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb08-725d-7811-b33a-c0175b1d2c49",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "mekarakus <mekarakus@N406264>"
+    }
+  }
+}
