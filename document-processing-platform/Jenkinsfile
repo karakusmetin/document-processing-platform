@@ -1,0 +1,32 @@
+pipeline {
+    agent { label 'dpp-windows-x64' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 60, unit: 'MINUTES')
+        skipDefaultCheckout(true)
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+            }
+        }
+        stage('Verify NuGet packages') {
+            steps {
+                script {
+                    def platform = fileExists('document-processing-platform/DocumentProcessing.sln') ?
+                        'document-processing-platform' : '.'
+                    dir(platform) {
+                        bat 'pwsh -NoProfile -NonInteractive -File tools/ci-verify-nuget.ps1'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts artifacts: '**/artifacts/ci/*/*.nupkg', fingerprint: true
+        }
+    }
+}
